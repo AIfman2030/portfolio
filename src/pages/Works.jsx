@@ -169,7 +169,7 @@ function Sidebar({ categories, activeCategory, onCategoryChange, searchQuery, on
           A
         </div>
         <div>
-          <div className="font-bold text-lg" style={{ color: text }}>AI满</div>
+          <div className="font-bold text-lg" style={{ color: text }}>AIfman</div>
           <div className="text-xs" style={{ color: muted }}>PORTFOLIO</div>
         </div>
       </div>
