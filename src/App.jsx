@@ -8,6 +8,8 @@ import Works from './pages/Works'
 import WorkDetail from './pages/WorkDetail'
 import Connect from './pages/Connect'
 import Reading from './pages/Reading'
+import Manifesto from './pages/Manifesto'
+import AIfmanOS from './pages/AIfmanOS'
 import Exercise from './pages/Exercise'
 import Admin from './pages/Admin'
 
@@ -16,6 +18,7 @@ import Journey from './pages/Journey'
 import ContentOps from './pages/ContentOps'
 import Hub from './pages/Hub'
 import HubOps from './pages/HubOps'
+import Library from './pages/Library'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -56,6 +59,14 @@ export default function App() {
           <Route path="/reading" element={<Reading theme={theme} />} />
           <Route path="/exercise" element={<Exercise theme={theme} />} />
           <Route path="/admin" element={<Admin theme={theme} />} />
+                              {/* Six-module routes */}
+          <Route path="/manifesto" element={<Manifesto theme={theme} />} />
+          <Route path="/os" element={<AIfmanOS theme={theme} />} />
+          <Route path="/labs" element={<Works theme={theme} />} />
+          <Route path="/library" element={<Library theme={theme} />} />
+          {/* Legacy routes */}
+          <Route path="/manifesto" element={<Manifesto theme={theme} />} />
+          <Route path="/os" element={<AIfmanOS theme={theme} />} />
           {/* Legacy routes */}
           <Route path="/journey" element={<Journey theme={theme} />} />
           <Route path="/content-ops" element={<ContentOps theme={theme} />} />

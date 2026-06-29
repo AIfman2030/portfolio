@@ -51,8 +51,12 @@ export default function Nav({ theme, onThemeToggle }) {
   const brandName = cfg?.hero?.brandName || cfg?.hero?.name || 'AIfman'
 
   const links = [
-    { to: '/',      label: '首页' },
-    { to: '/works', label: '作品' },
+    { to: '/',           label: 'Home' },
+    { to: '/manifesto',  label: 'Manifesto' },
+    { to: '/os',         label: 'OS' },
+    { to: '/journey',    label: 'Journey' },
+    { to: '/labs',       label: 'Labs' },
+    { to: '/library',    label: 'Library' },
   ]
 
   return (

@@ -12,6 +12,13 @@ const DEFAULT_CONFIG = {
     title: 'AIfman · 艾弗曼',
     subtitle: '思想开辟者 · 用 AI 给自己造一条自由的路',
     motto: '少工作，多赚钱，以书为粮，以路为行',
+    // New Hero fields for six-module redesign
+    heroStatement: '重新设计 AI 时代的人生',
+    osTagline: 'AIfman OS',
+    osSubtitle: 'AI 时代的人生操作系统',
+    btnPrimary: '阅读白皮书',
+    btnSecondary: '我的故事',
+    btnTertiary: '开始体验',
     // 打字机效果
     typewriter: {
       enabled: true,
@@ -24,9 +31,9 @@ const DEFAULT_CONFIG = {
       pauseTime: 2000,
     },
     buttons: [
-      { label: '自媒体+AI实验', link: '/works', icon: 'Zap', primary: true },
-      { label: '读书', link: '#reading', icon: 'BookOpen', primary: false },
-      { label: '锻炼', link: '#exercise', icon: 'Activity', primary: false },
+      { label: '阅读白皮书', link: '/manifesto', icon: 'BookOpen', primary: true },
+      { label: '我的故事', link: '/journey', icon: 'Zap', primary: false },
+      { label: '开始体验', link: '/os', icon: 'Activity', primary: false },
     ],
   },
 
@@ -41,6 +48,29 @@ const DEFAULT_CONFIG = {
       { name: '快手', icon: '🎯', fans: '600', works: '28', color: '#FF4906', enabled: true },
       { name: '公众号', icon: '📝', fans: '350', works: '15', color: '#2D6A4F', enabled: true },
     ],
+  },
+
+  // ===== Manifesto 宣言配置 =====
+  manifesto: {
+    enabled: true,
+    title: 'Why AIfman?',
+    subtitle: '因为 AI 时代，旧的人生公式已经失效了。',
+    problemTitle: '工作越来越多，自由越来越少',
+    problem: [
+      'AI 本该让人更自由。但现实中，大多数人的工作时间并没有减少——只是换了一种方式忙碌。',
+      '问题不在 AI。问题在于：我们还在用工业时代的思维方式，去使用信息时代的工具。',
+      '旧公式：努力工作 → 升职加薪 → 财务自由。新现实：努力工作 → 更多工作 → 更少自由。',
+    ],
+    conclusion: 'AIfman 是答案。不是另一个「成功学」，而是一套正在运行的、可以被验证的人生操作系统。',
+  },
+
+  // ===== Dashboard 大盘配置 =====
+  dashboard: {
+    enabled: true,
+    subtitle: 'AIfman OS 正在运行',
+    outputs: 428,
+    cities: 18,
+    whitepaper: 'v0.1',
   },
 
   // ===== 作品展示配置 =====
