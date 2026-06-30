@@ -19,6 +19,8 @@ const MODULE_ICONS = {
   exercise: Activity,
   about: User,
   theme: Palette,
+  manifesto: FileText,
+  dashboard: LayoutDashboard,
 }
 
 // 模块标题映射
@@ -30,6 +32,8 @@ const MODULE_TITLES = {
   exercise: '跑步模块',
   about: '关于我',
   theme: '主题设置',
+  manifesto: 'Manifesto 宣言',
+  dashboard: 'Dashboard 大盘',
 }
 
 export default function Admin({ theme }) {
@@ -323,6 +327,76 @@ export default function Admin({ theme }) {
                   style={{ borderColor: border, background: cardBg, color: text }}
                 />
               </FormGroup>
+
+              <div className="mt-6 pt-6" style={{ borderTop: `1px solid ${border}` }}>
+                <h4 className="text-sm font-bold mb-4" style={{ color: text }}>新版 Hero 字段</h4>
+                
+                <FormGroup label="Hero 主标语 (heroStatement)">
+                  <input
+                    type="text"
+                    value={config.hero.heroStatement || ''}
+                    onChange={(e) => updateField('hero', 'heroStatement', e.target.value)}
+                    placeholder="如：重新设计 AI 时代的人生"
+                    className="w-full px-4 py-2 rounded-lg border text-sm"
+                    style={{ borderColor: border, background: cardBg, color: text }}
+                  />
+                </FormGroup>
+
+                <FormGroup label="OS 标签 (osTagline)">
+                  <input
+                    type="text"
+                    value={config.hero.osTagline || ''}
+                    onChange={(e) => updateField('hero', 'osTagline', e.target.value)}
+                    placeholder="如：AIfman OS"
+                    className="w-full px-4 py-2 rounded-lg border text-sm"
+                    style={{ borderColor: border, background: cardBg, color: text }}
+                  />
+                </FormGroup>
+
+                <FormGroup label="OS 副标题 (osSubtitle)">
+                  <input
+                    type="text"
+                    value={config.hero.osSubtitle || ''}
+                    onChange={(e) => updateField('hero', 'osSubtitle', e.target.value)}
+                    placeholder="如：AI 时代的人生操作系统"
+                    className="w-full px-4 py-2 rounded-lg border text-sm"
+                    style={{ borderColor: border, background: cardBg, color: text }}
+                  />
+                </FormGroup>
+
+                <FormGroup label="按钮1文字 (btnPrimary)">
+                  <input
+                    type="text"
+                    value={config.hero.btnPrimary || ''}
+                    onChange={(e) => updateField('hero', 'btnPrimary', e.target.value)}
+                    placeholder="如：阅读白皮书"
+                    className="w-full px-4 py-2 rounded-lg border text-sm"
+                    style={{ borderColor: border, background: cardBg, color: text }}
+                  />
+                </FormGroup>
+
+                <FormGroup label="按钮2文字 (btnSecondary)">
+                  <input
+                    type="text"
+                    value={config.hero.btnSecondary || ''}
+                    onChange={(e) => updateField('hero', 'btnSecondary', e.target.value)}
+                    placeholder="如：我的故事"
+                    className="w-full px-4 py-2 rounded-lg border text-sm"
+                    style={{ borderColor: border, background: cardBg, color: text }}
+                  />
+                </FormGroup>
+
+                <FormGroup label="按钮3文字 (btnTertiary)">
+                  <input
+                    type="text"
+                    value={config.hero.btnTertiary || ''}
+                    onChange={(e) => updateField('hero', 'btnTertiary', e.target.value)}
+                    placeholder="如：开始体验"
+                    className="w-full px-4 py-2 rounded-lg border text-sm"
+                    style={{ borderColor: border, background: cardBg, color: text }}
+                  />
+                </FormGroup>
+              </div>
 
               {/* 打字机效果 */}
               <div className="mt-6 pt-6" style={{ borderTop: `1px solid ${border}` }}>
@@ -1661,6 +1735,113 @@ export default function Admin({ theme }) {
           )}
 
           {/* 主题配置 */}
+          {activeModule === 'manifesto' && (
+            <ModuleSection title="Manifesto 宣言配置" description="Why AIfman? 核心叙事">
+              <FormGroup label="启用模块">
+                <Toggle 
+                  checked={config.manifesto?.enabled !== false} 
+                  onChange={() => updateField('manifesto', 'enabled', !(config.manifesto?.enabled !== false))}
+                />
+              </FormGroup>
+
+              <FormGroup label="标题">
+                <input
+                  type="text"
+                  value={config.manifesto?.title || ''}
+                  onChange={(e) => updateField('manifesto', 'title', e.target.value)}
+                  placeholder="如：Why AIfman?"
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+
+              <FormGroup label="副标题">
+                <input
+                  type="text"
+                  value={config.manifesto?.subtitle || ''}
+                  onChange={(e) => updateField('manifesto', 'subtitle', e.target.value)}
+                  placeholder="如：因为 AI 时代，旧的人生公式已经失效了。"
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+
+              <FormGroup label="问题标题">
+                <input
+                  type="text"
+                  value={config.manifesto?.problemTitle || ''}
+                  onChange={(e) => updateField('manifesto', 'problemTitle', e.target.value)}
+                  placeholder="如：工作越来越多，自由越来越少"
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+
+              <FormGroup label="结尾金句 (conclusion)">
+                <textarea
+                  value={config.manifesto?.conclusion || ''}
+                  onChange={(e) => updateField('manifesto', 'conclusion', e.target.value)}
+                  rows={3}
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+            </ModuleSection>
+          )}
+
+          {activeModule === 'dashboard' && (
+            <ModuleSection title="Dashboard 大盘配置" description="首页 OS 运行大盘数据">
+              <FormGroup label="启用模块">
+                <Toggle 
+                  checked={config.dashboard?.enabled !== false} 
+                  onChange={() => updateField('dashboard', 'enabled', !(config.dashboard?.enabled !== false))}
+                />
+              </FormGroup>
+
+              <FormGroup label="副标题">
+                <input
+                  type="text"
+                  value={config.dashboard?.subtitle || ''}
+                  onChange={(e) => updateField('dashboard', 'subtitle', e.target.value)}
+                  placeholder="如：AIfman OS 正在运行"
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+
+              <FormGroup label="输出数量 (outputs)">
+                <input
+                  type="number"
+                  value={config.dashboard?.outputs || 0}
+                  onChange={(e) => updateField('dashboard', 'outputs', parseInt(e.target.value) || 0)}
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+
+              <FormGroup label="行走城市数 (cities)">
+                <input
+                  type="number"
+                  value={config.dashboard?.cities || 0}
+                  onChange={(e) => updateField('dashboard', 'cities', parseInt(e.target.value) || 0)}
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+
+              <FormGroup label="白皮书版本 (whitepaper)">
+                <input
+                  type="text"
+                  value={config.dashboard?.whitepaper || ''}
+                  onChange={(e) => updateField('dashboard', 'whitepaper', e.target.value)}
+                  placeholder="如：v0.1"
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+            </ModuleSection>
+          )}
+
           {activeModule === 'theme' && (
             <ModuleSection title="主题设置" description="外观与配色">
               <FormGroup label="主题色">
