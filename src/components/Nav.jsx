@@ -50,14 +50,32 @@ export default function Nav({ theme, onThemeToggle }) {
   const cfg = useMemo(() => getConfig(), [])
   const brandName = cfg?.hero?.brandName || cfg?.hero?.name || 'AIfman'
 
-  const links = [
-    { to: '/',           label: 'Home' },
-    { to: '/manifesto',  label: 'Manifesto' },
-    { to: '/os',         label: 'OS' },
-    { to: '/journey',    label: 'Journey' },
-    { to: '/labs',       label: 'Labs' },
-    { to: '/library',    label: 'Library' },
+  // Determine which mode we're in
+  const isOSMode = path === '/os' || path === '/manifesto' || path === '/architecture' || path === '/library'
+  const isPersonalMode = path === '/personal' || path === '/reading' || path === '/exercise' || path === '/works' || path === '/connect' || path.startsWith('/works/')
+  const isLanding = path === '/'
+
+  const osLinks = [
+    { to: '/os',           label: 'Home' },
+    { to: '/manifesto',    label: 'Manifesto' },
+    { to: '/architecture', label: 'OS \u67b6\u6784' },
+    { to: '/library',      label: 'Proof' },
   ]
+
+  const personalLinks = [
+    { to: '/personal',  label: '\u9996\u9875' },
+    { to: '/reading',   label: '\u8bfb\u4e66' },
+    { to: '/exercise',  label: '\u8dd1\u6b65' },
+    { to: '/works',     label: '\u4f5c\u54c1\u96c6' },
+    { to: '/connect',   label: '\u8054\u7cfb\u6211' },
+  ]
+
+  const links = isPersonalMode ? personalLinks : osLinks
+
+  // Show switch link in nav (to the other mode)
+  const switchLink = isPersonalMode 
+    ? { to: '/os', label: '\ud83e\udde0 OS' }
+    : { to: '/personal', label: '\ud83d\udc64 \u4e2a\u4eba' }
 
   return (
     <nav
@@ -82,7 +100,7 @@ export default function Nav({ theme, onThemeToggle }) {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-1">
-          {links.map(({ to, label }) => (
+          {!isLanding && links.map(({ to, label }) => (
             <Link
               key={to}
               to={to}
@@ -95,6 +113,18 @@ export default function Nav({ theme, onThemeToggle }) {
               {label}
             </Link>
           ))}
+          {!isLanding && (
+            <>
+              <div className="w-px h-5 mx-1" style={{ background: borderColor }} />
+              <Link
+                to={switchLink.to}
+                className="px-3 py-2 text-xs font-medium rounded-lg border transition-all hover:opacity-70"
+                style={{ borderColor: borderColor, color: mutedColor }}
+              >
+                {switchLink.label}
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Right controls */}
@@ -167,7 +197,7 @@ export default function Nav({ theme, onThemeToggle }) {
           className="md:hidden border-t py-3 px-6 space-y-1"
           style={{ borderColor: borderColor, background: isDark ? '#161B22' : '#FFFFFF' }}
         >
-          {links.map(({ to, label }) => (
+          {!isLanding && links.map(({ to, label }) => (
             <Link
               key={to}
               to={to}
@@ -181,6 +211,16 @@ export default function Nav({ theme, onThemeToggle }) {
               {label}
             </Link>
           ))}
+          {!isLanding && (
+            <Link
+              to={switchLink.to}
+              className="block px-4 py-3 text-sm rounded-lg transition-all"
+              style={{ color: mutedColor }}
+              onClick={() => setMenuOpen(false)}
+            >
+              {switchLink.label}
+            </Link>
+          )}
           <div className="border-t pt-3 mt-1" style={{ borderColor: borderColor }}>
             <a
               href="https://github.com/xiaofu"

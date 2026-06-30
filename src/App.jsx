@@ -3,7 +3,9 @@ import { Routes, Route } from 'react-router-dom'
 import Nav from './components/Nav'
 import DynamicBg from './components/DynamicBg'
 import AIAssistant from './components/AIAssistant'
+import Landing from './pages/Landing'
 import HomeNew from './pages/HomeNew'
+import PersonalHome from './pages/PersonalHome'
 import Works from './pages/Works'
 import WorkDetail from './pages/WorkDetail'
 import Connect from './pages/Connect'
@@ -13,7 +15,6 @@ import AIfmanOS from './pages/AIfmanOS'
 import Exercise from './pages/Exercise'
 import Admin from './pages/Admin'
 
-// Legacy pages (kept for backward compatibility, accessible via direct URL)
 import Journey from './pages/Journey'
 import ContentOps from './pages/ContentOps'
 import Hub from './pages/Hub'
@@ -52,30 +53,35 @@ export default function App() {
           onThemeToggle={handleThemeToggle}
         />
         <Routes>
-          <Route path="/" element={<HomeNew theme={theme} />} />
+          {/* Entry — landing with dual split */}
+          <Route path="/" element={<Landing theme={theme} />} />
+
+          {/* OS line (product mode) */}
+          <Route path="/os" element={<HomeNew theme={theme} />} />
+          <Route path="/manifesto" element={<Manifesto theme={theme} />} />
+          <Route path="/architecture" element={<AIfmanOS theme={theme} />} />
+          <Route path="/library" element={<Library theme={theme} />} />
+
+          {/* Personal line (founder mode) */}
+          <Route path="/personal" element={<PersonalHome theme={theme} />} />
+          <Route path="/reading" element={<Reading theme={theme} />} />
+          <Route path="/exercise" element={<Exercise theme={theme} />} />
           <Route path="/works" element={<Works theme={theme} />} />
           <Route path="/works/:id" element={<WorkDetail theme={theme} />} />
           <Route path="/connect" element={<Connect theme={theme} />} />
-          <Route path="/reading" element={<Reading theme={theme} />} />
-          <Route path="/exercise" element={<Exercise theme={theme} />} />
+
+          {/* Admin */}
           <Route path="/admin" element={<Admin theme={theme} />} />
-                              {/* Six-module routes */}
-          <Route path="/manifesto" element={<Manifesto theme={theme} />} />
-          <Route path="/os" element={<AIfmanOS theme={theme} />} />
-          <Route path="/labs" element={<Works theme={theme} />} />
-          <Route path="/library" element={<Library theme={theme} />} />
-          {/* Legacy routes */}
-          <Route path="/manifesto" element={<Manifesto theme={theme} />} />
-          <Route path="/os" element={<AIfmanOS theme={theme} />} />
-          {/* Legacy routes */}
+
+          {/* Legacy routes — accessible via direct URL */}
           <Route path="/journey" element={<Journey theme={theme} />} />
+          <Route path="/labs" element={<Works theme={theme} />} />
           <Route path="/content-ops" element={<ContentOps theme={theme} />} />
           <Route path="/hub" element={<Hub theme={theme} />} />
           <Route path="/hub/ops" element={<HubOps theme={theme} />} />
           <Route path="*" element={<NotFound theme={theme} />} />
         </Routes>
         
-        {/* AI 数字分身助手 */}
         <AIAssistant theme={theme} />
       </div>
     </div>
