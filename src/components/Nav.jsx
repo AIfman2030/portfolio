@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Settings, Sun, Moon, Menu, X } from 'lucide-react'
 import { getConfig } from '../config/siteConfig'
 
-// 社交图标组件
 function GitHubIcon({ size = 16 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -43,39 +42,39 @@ export default function Nav({ theme, onThemeToggle }) {
   const accentColor  = isDark ? '#58A6FF' : '#2D6A4F'
 
   function isActive(p) {
-    if (p === '/') return path === '/'
-    return path.startsWith(p)
+    if (p === '/' && path === '/') return true
+    if (p === '/') return false
+    return path === p || path.startsWith(p + '/')
   }
 
   const cfg = useMemo(() => getConfig(), [])
   const brandName = cfg?.hero?.brandName || cfg?.hero?.name || 'AIfman'
 
-  // Determine which mode we're in
+  // Mode detection
+  const isPersonalMode = path === '/personal' || path === '/reading' || path === '/exercise' || path.startsWith('/works') || path === '/connect'
   const isOSMode = path === '/os' || path === '/manifesto' || path === '/architecture' || path === '/library'
-  const isPersonalMode = path === '/personal' || path === '/reading' || path === '/exercise' || path === '/works' || path === '/connect' || path.startsWith('/works/')
   const isLanding = path === '/'
 
-  const osLinks = [
-    { to: '/os',           label: 'Home' },
-    { to: '/manifesto',    label: 'Manifesto' },
-    { to: '/architecture', label: 'OS \u67b6\u6784' },
-    { to: '/library',      label: 'Proof' },
-  ]
+  // Personal line: same as old site — just 首页 + 作品集
+  const links = isPersonalMode
+    ? [
+        { to: '/personal', label: '首页' },
+        { to: '/works',     label: '作品集' },
+      ]
+    : [
+        { to: '/os',           label: 'Home' },
+        { to: '/manifesto',    label: 'Manifesto' },
+        { to: '/architecture', label: 'OS 架构' },
+        { to: '/library',      label: 'Proof' },
+      ]
 
-  const personalLinks = [
-    { to: '/personal',  label: '\u9996\u9875' },
-    { to: '/reading',   label: '\u8bfb\u4e66' },
-    { to: '/exercise',  label: '\u8dd1\u6b65' },
-    { to: '/works',     label: '\u4f5c\u54c1\u96c6' },
-    { to: '/connect',   label: '\u8054\u7cfb\u6211' },
-  ]
+  // Mode switch button
+  const switchLink = isPersonalMode
+    ? { to: '/os', label: '🧠 OS' }
+    : { to: '/personal', label: '👤 个人' }
 
-  const links = isPersonalMode ? personalLinks : osLinks
-
-  // Show switch link in nav (to the other mode)
-  const switchLink = isPersonalMode 
-    ? { to: '/os', label: '\ud83e\udde0 OS' }
-    : { to: '/personal', label: '\ud83d\udc64 \u4e2a\u4eba' }
+  // Brand link: in personal/OS mode, go to that mode's home; on landing, stay on /
+  const brandTo = isPersonalMode ? '/personal' : (isOSMode ? '/os' : '/')
 
   return (
     <nav
@@ -90,7 +89,7 @@ export default function Nav({ theme, onThemeToggle }) {
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
 
         <Link
-          to="/"
+          to={brandTo}
           className="font-serif text-xl font-bold tracking-tight"
           style={{ color: textColor }}
           onClick={() => setMenuOpen(false)}
@@ -129,7 +128,6 @@ export default function Nav({ theme, onThemeToggle }) {
 
         {/* Right controls */}
         <div className="flex items-center gap-1">
-          {/* 社交图标 */}
           <a
             href="https://github.com/xiaofu"
             target="_blank"
