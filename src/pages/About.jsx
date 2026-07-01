@@ -150,6 +150,45 @@ export default function About({ theme }) {
         </div>
       </div>
 
+      {/* WeChat QR Code */}
+      {about.qrcodes?.wechat && (
+        <div className="w-full max-w-3xl mb-8">
+          <div
+            className="flex flex-col md:flex-row items-center gap-6 p-6 rounded-2xl"
+            style={{
+              background: cardBg,
+              border: `1px solid ${border}`,
+            }}
+          >
+            <div
+              className="p-3 rounded-xl flex-shrink-0"
+              style={{
+                background: isDark ? 'rgba(0,0,0,0.4)' : 'rgba(255,255,255,0.9)',
+                border: `1px solid ${border}`,
+              }}
+            >
+              <img
+                src={about.qrcodes.wechat}
+                alt="微信二维码"
+                className="w-32 h-32 md:w-36 md:h-36 object-contain"
+              />
+            </div>
+            <div className="text-center md:text-left">
+              <div className="flex items-center gap-2 mb-2 justify-center md:justify-start">
+                <MessageCircle size={18} style={{ color: accent }} />
+                <h3 className="font-serif text-lg font-bold" style={{ color: text }}>加我微信</h3>
+              </div>
+              <p className="text-sm" style={{ color: muted }}>
+                扫码添加微信，和 AIfman 直接交流。
+              </p>
+              <p className="text-xs mt-1" style={{ color: muted }}>
+                关于 AIfman OS、合作、或者聊聊都行。
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Social icons */}
       <div className="flex items-center gap-4 mb-8">
         {contacts.filter(c => c.enabled !== false && c.url).map((c, index) => (

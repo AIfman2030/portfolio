@@ -197,6 +197,10 @@ const DEFAULT_CONFIG = {
     email: 'xiaofu@example.com',
     location: '中国 · 甘肃',
     copyright: '',
+    qrcodes: {
+      wechat: '/wechat-qrcode.png',
+      wechatOfficial: '',
+    },
     quickLinks: [
       { icon: 'feishu', label: '飞书知识库', url: '#' },
       { icon: 'twitter', label: 'X (Twitter)', url: 'https://twitter.com/xiaofu' },
@@ -208,6 +212,7 @@ const DEFAULT_CONFIG = {
       { name: '推特', icon: 'twitter', url: 'https://twitter.com/xiaofu', enabled: true },
       { name: '抖音', icon: '📱', url: 'https://douyin.com/user/xiaofu', enabled: true },
       { name: '邮箱', icon: 'mail', url: 'mailto:xiaofu@example.com', enabled: true },
+      { name: '微信', icon: 'message', url: '/wechat-qrcode.png', enabled: true },
     ],
   },
 
@@ -220,7 +225,7 @@ const DEFAULT_CONFIG = {
 
 // ==================== 配置管理工具 ====================
 
-const CONFIG_KEY = 'portfolio_config_v5' // v5: add AIfman Animate to Featured
+const CONFIG_KEY = 'portfolio_config_v6' // v6: add WeChat QR code to about
 
 export function getConfig() {
   if (typeof window === 'undefined') return DEFAULT_CONFIG
