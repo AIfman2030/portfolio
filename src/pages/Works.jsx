@@ -269,6 +269,8 @@ export default function Works({ theme }) {
   const bg = isDark ? '#0D1117' : '#FAF9F6'
   const text = isDark ? '#E6EDF3' : '#1C1C1E'
   const muted = isDark ? '#8B949E' : '#6B6860'
+  const border = isDark ? '#30363D' : '#E8E5DF'
+  const accent = '#2D6A4F'
   
   const worksConfig = config.works || {}
   const allWorks = (worksConfig.items || []).filter(w => w.enabled !== false)

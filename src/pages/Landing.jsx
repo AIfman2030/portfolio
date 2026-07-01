@@ -17,18 +17,18 @@ export default function Landing({ theme }) {
 
   const entries = [
     {
-      to: '/os',
-      icon: Brain,
-      title: 'AIfman OS',
-      subtitle: 'AI 时代的人生操作系统\n工具只是实践方式',
-      desc: '思想体系 · 运转逻辑 · 运行日志',
-    },
-    {
       to: '/personal',
       icon: User,
       title: '关于 AIfman',
       subtitle: '以书为粮，以路为行',
       desc: '读书 · 跑步 · 自媒体 · Building in Public',
+    },
+    {
+      to: '/os',
+      icon: Brain,
+      title: 'AIfman OS',
+      subtitle: 'AI 时代的人生操作系统\n工具只是实践方式',
+      desc: '思想体系 · 运转逻辑 · 运行日志',
     },
   ]
 

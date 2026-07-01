@@ -55,11 +55,11 @@ export default function Nav({ theme, onThemeToggle }) {
   const isOSMode = path === '/os' || path === '/manifesto' || path === '/architecture' || path === '/library' || path === '/whitepaper'
   const isLanding = path === '/'
 
-  // Personal line: 首页 + Building in Public
+  // Personal line: 首页 + 作品
   const links = isPersonalMode
     ? [
         { to: '/personal', label: '首页' },
-        { to: '/works',     label: 'Building in Public' },
+        { to: '/works',     label: '作品' },
       ]
     : [
         { to: '/os',           label: 'Home' },
