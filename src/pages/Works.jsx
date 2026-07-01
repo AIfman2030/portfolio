@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { 
   ArrowRight, ExternalLink, ChevronLeft, Search, 
-  Grid3X3, Zap, PenTool, Settings, Plus, Eye
+  Grid3X3, Zap, PenTool, Settings, Plus, Eye,
+  Book, Activity, Brain, Map
 } from 'lucide-react'
 import { useState, useMemo } from 'react'
 import { getConfig } from '../config/siteConfig'
@@ -12,6 +13,10 @@ const ICON_MAP = {
   zap: Zap,
   pen: PenTool,
   settings: Settings,
+  book: Book,
+  activity: Activity,
+  brain: Brain,
+  map: Map,
 }
 
 function WorkCard({ work, theme }) {
@@ -23,11 +28,18 @@ function WorkCard({ work, theme }) {
   const muted = isDark ? '#8B949E' : '#6B6860'
   const border = isDark ? '#30363D' : '#E8E5DF'
 
+  const isDisabled = work.enabled === false
+
   return (
     <div 
       className="rounded-2xl overflow-hidden transition-all hover:shadow-xl group"
-      style={{ background: bg, border: `1px solid ${border}` }}
+      style={{ background: bg, border: `1px solid ${border}`, opacity: isDisabled ? 0.6 : 1, position: 'relative' }}
     >
+      {isDisabled && (
+        <div className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full text-xs font-medium" style={{ background: 'rgba(0,0,0,0.6)', color: '#fff' }}>
+          即将推出
+        </div>
+      )}
       {/* 封面图 - 多图轮播 */}
       <div className="relative aspect-[16/10] overflow-hidden">
         <div className="w-full h-full flex transition-transform duration-500" style={{ transform: `translateX(-${imgIndex * 100}%)` }}>
@@ -273,7 +285,7 @@ export default function Works({ theme }) {
   const accent = '#2D6A4F'
   
   const worksConfig = config.works || {}
-  const allWorks = (worksConfig.items || []).filter(w => w.enabled !== false)
+  const allWorks = worksConfig.items || []
   const categories = worksConfig.categories || [{ id: 'all', name: '全部', icon: 'grid', enabled: true }]
   
   // 状态
