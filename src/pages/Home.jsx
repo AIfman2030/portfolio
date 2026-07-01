@@ -232,7 +232,7 @@ export default function Home({ theme }) {
         <p className="text-sm md:text-base text-center mb-12" style={{ color: muted }}>
           这些工具只是 AIfman OS 的实践方式。
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {featured.map((w) => (
             <a key={w.id}
               href={w.url}
