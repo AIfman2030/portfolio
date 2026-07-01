@@ -19,14 +19,6 @@ function TwitterIcon({ size = 16 }) {
   )
 }
 
-function XiaohongshuIcon({ size = 16 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm3.5 14.5h-7v-1h7v1zm0-3h-7v-1h7v1zm0-3h-7v-1h7v1zm0-3h-7v-1h7v1z"/>
-    </svg>
-  )
-}
-
 export default function Nav({ theme, onThemeToggle }) {
   const isDark = theme === 'dark'
   const [menuOpen, setMenuOpen] = useState(false)
@@ -48,34 +40,17 @@ export default function Nav({ theme, onThemeToggle }) {
   }
 
   const cfg = useMemo(() => getConfig(), [])
-  const brandName = cfg?.hero?.brandName || cfg?.hero?.name || 'AIfman'
+  const brandName = cfg?.hero?.brandName || 'AIfman'
 
-  // Mode detection
-  const isPersonalMode = path === '/personal' || path === '/reading' || path === '/exercise' || path.startsWith('/works') || path === '/connect'
-  const isOSMode = path === '/os' || path === '/manifesto' || path === '/architecture' || path === '/library' || path === '/whitepaper'
-  const isLanding = path === '/'
-
-  // Personal line: 首页 + 作品
-  const links = isPersonalMode
-    ? [
-        { to: '/personal', label: '首页' },
-        { to: '/works',     label: '作品' },
-      ]
-    : [
-        { to: '/os',           label: 'Home' },
-        { to: '/manifesto',    label: 'Manifesto' },
-        { to: '/whitepaper',    label: '白皮书' },
-        { to: '/architecture', label: 'OS 架构' },
-        { to: '/library',      label: 'Proof' },
-      ]
-
-  // Mode switch button
-  const switchLink = isPersonalMode
-    ? { to: '/os', label: '🧠 OS' }
-    : { to: '/personal', label: '👤 个人' }
-
-  // Brand link: in personal/OS mode, go to that mode's home; on landing, stay on /
-  const brandTo = isPersonalMode ? '/personal' : (isOSMode ? '/os' : '/')
+  // Unified navigation — single narrative line
+  const links = [
+    { to: '/',           label: 'Home' },
+    { to: '/manifesto',  label: 'Manifesto' },
+    { to: '/os',         label: 'OS' },
+    { to: '/lab',        label: 'Lab' },
+    { to: '/journal',    label: 'Journal' },
+    { to: '/about',      label: 'About' },
+  ]
 
   return (
     <nav
@@ -90,7 +65,7 @@ export default function Nav({ theme, onThemeToggle }) {
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
 
         <Link
-          to={brandTo}
+          to="/"
           className="font-serif text-xl font-bold tracking-tight flex items-center gap-2"
           style={{ color: textColor }}
           onClick={() => setMenuOpen(false)}
@@ -101,7 +76,7 @@ export default function Nav({ theme, onThemeToggle }) {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-1">
-          {!isLanding && links.map(({ to, label }) => (
+          {links.map(({ to, label }) => (
             <Link
               key={to}
               to={to}
@@ -114,24 +89,12 @@ export default function Nav({ theme, onThemeToggle }) {
               {label}
             </Link>
           ))}
-          {!isLanding && (
-            <>
-              <div className="w-px h-5 mx-1" style={{ background: borderColor }} />
-              <Link
-                to={switchLink.to}
-                className="px-3 py-2 text-xs font-medium rounded-lg border transition-all hover:opacity-70"
-                style={{ borderColor: borderColor, color: mutedColor }}
-              >
-                {switchLink.label}
-              </Link>
-            </>
-          )}
         </div>
 
         {/* Right controls */}
         <div className="flex items-center gap-1">
           <a
-            href="https://github.com/xiaofu"
+            href="https://github.com/AIfman2030"
             target="_blank"
             rel="noopener noreferrer"
             className="p-2 rounded-lg border transition-all hover:opacity-70 hidden sm:inline-flex"
@@ -146,19 +109,9 @@ export default function Nav({ theme, onThemeToggle }) {
             rel="noopener noreferrer"
             className="p-2 rounded-lg border transition-all hover:opacity-70 hidden sm:inline-flex"
             style={{ borderColor: borderColor, color: mutedColor }}
-            title="推特"
+            title="Twitter"
           >
             <TwitterIcon size={16} />
-          </a>
-          <a
-            href="https://xiaohongshu.com/user/xiaofu"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 rounded-lg border transition-all hover:opacity-70 hidden sm:inline-flex"
-            style={{ borderColor: borderColor, color: mutedColor }}
-            title="小红书"
-          >
-            <XiaohongshuIcon size={16} />
           </a>
 
           <div className="w-px h-5 mx-1 hidden sm:block" style={{ background: borderColor }} />
@@ -197,7 +150,7 @@ export default function Nav({ theme, onThemeToggle }) {
           className="md:hidden border-t py-3 px-6 space-y-1"
           style={{ borderColor: borderColor, background: isDark ? '#161B22' : '#FFFFFF' }}
         >
-          {!isLanding && links.map(({ to, label }) => (
+          {links.map(({ to, label }) => (
             <Link
               key={to}
               to={to}
@@ -211,48 +164,6 @@ export default function Nav({ theme, onThemeToggle }) {
               {label}
             </Link>
           ))}
-          {!isLanding && (
-            <Link
-              to={switchLink.to}
-              className="block px-4 py-3 text-sm rounded-lg transition-all"
-              style={{ color: mutedColor }}
-              onClick={() => setMenuOpen(false)}
-            >
-              {switchLink.label}
-            </Link>
-          )}
-          <div className="border-t pt-3 mt-1" style={{ borderColor: borderColor }}>
-            <a
-              href="https://github.com/xiaofu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-3 text-sm rounded-lg transition-all"
-              style={{ color: mutedColor }}
-              onClick={() => setMenuOpen(false)}
-            >
-              <GitHubIcon size={16} /> GitHub
-            </a>
-            <a
-              href="https://twitter.com/xiaofu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-3 text-sm rounded-lg transition-all"
-              style={{ color: mutedColor }}
-              onClick={() => setMenuOpen(false)}
-            >
-              <TwitterIcon size={16} /> 推特
-            </a>
-            <a
-              href="https://xiaohongshu.com/user/xiaofu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-3 text-sm rounded-lg transition-all"
-              style={{ color: mutedColor }}
-              onClick={() => setMenuOpen(false)}
-            >
-              <XiaohongshuIcon size={16} /> 小红书
-            </a>
-          </div>
         </div>
       )}
     </nav>

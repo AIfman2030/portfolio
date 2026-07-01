@@ -1,26 +1,16 @@
 import { useState, useEffect } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Nav from './components/Nav'
 import DynamicBg from './components/DynamicBg'
 import AIAssistant from './components/AIAssistant'
-import Landing from './pages/Landing'
-import HomeNew from './pages/HomeNew'
-import PersonalHome from './pages/PersonalHome'
-import Works from './pages/Works'
-import WorkDetail from './pages/WorkDetail'
-import Connect from './pages/Connect'
-import Reading from './pages/Reading'
+import Home from './pages/Home'
 import Manifesto from './pages/Manifesto'
-import AIfmanOS from './pages/AIfmanOS'
-import Exercise from './pages/Exercise'
+import OS from './pages/OS'
+import Lab from './pages/Lab'
+import Journal from './pages/Journal'
+import About from './pages/About'
 import Admin from './pages/Admin'
-
-import Journey from './pages/Journey'
-import ContentOps from './pages/ContentOps'
-import Hub from './pages/Hub'
-import HubOps from './pages/HubOps'
-import Library from './pages/Library'
-import WhitePaper from './pages/WhitePaper'
+import WorkDetail from './pages/WorkDetail'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -28,7 +18,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem('site_config_v2') || '{}')
+      const saved = JSON.parse(localStorage.getItem('portfolio_config_v4') || '{}')
       if (saved._theme) setTheme(saved._theme)
     } catch (e) {}
   }, [])
@@ -37,9 +27,9 @@ export default function App() {
     const next = theme === 'light' ? 'dark' : 'light'
     setTheme(next)
     try {
-      const saved = JSON.parse(localStorage.getItem('site_config_v2') || '{}')
+      const saved = JSON.parse(localStorage.getItem('portfolio_config_v4') || '{}')
       saved._theme = next
-      localStorage.setItem('site_config_v2', JSON.stringify(saved))
+      localStorage.setItem('portfolio_config_v4', JSON.stringify(saved))
     } catch (e) {}
   }
 
@@ -49,41 +39,41 @@ export default function App() {
     <div className="min-h-screen" style={{ background: bg }}>
       <DynamicBg theme={theme} />
       <div style={{ position: 'relative', zIndex: 1 }}>
-        <Nav
-          theme={theme}
-          onThemeToggle={handleThemeToggle}
-        />
+        <Nav theme={theme} onThemeToggle={handleThemeToggle} />
         <Routes>
-          {/* Entry — landing with dual split */}
-          <Route path="/" element={<Landing theme={theme} />} />
-
-          {/* OS line (product mode) */}
-          <Route path="/os" element={<HomeNew theme={theme} />} />
+          {/* Main narrative line: Home → Manifesto → OS → Lab → Journal → About */}
+          <Route path="/" element={<Home theme={theme} />} />
           <Route path="/manifesto" element={<Manifesto theme={theme} />} />
-          <Route path="/architecture" element={<AIfmanOS theme={theme} />} />
-          <Route path="/library" element={<Library theme={theme} />} />
-
-          {/* Personal line (founder mode) */}
-          <Route path="/personal" element={<PersonalHome theme={theme} />} />
-          <Route path="/reading" element={<Reading theme={theme} />} />
-          <Route path="/exercise" element={<Exercise theme={theme} />} />
-          <Route path="/works" element={<Works theme={theme} />} />
-          <Route path="/works/:id" element={<WorkDetail theme={theme} />} />
-          <Route path="/connect" element={<Connect theme={theme} />} />
+          <Route path="/os" element={<OS theme={theme} />} />
+          <Route path="/lab" element={<Lab theme={theme} />} />
+          <Route path="/journal" element={<Journal theme={theme} />} />
+          <Route path="/about" element={<About theme={theme} />} />
 
           {/* Admin */}
           <Route path="/admin" element={<Admin theme={theme} />} />
 
-          {/* Legacy routes — accessible via direct URL */}
-          <Route path="/journey" element={<Journey theme={theme} />} />
-          <Route path="/labs" element={<Works theme={theme} />} />
-          <Route path="/content-ops" element={<ContentOps theme={theme} />} />
-          <Route path="/hub" element={<Hub theme={theme} />} />
-          <Route path="/hub/ops" element={<HubOps theme={theme} />} />
-          <Route path="/whitepaper" element={<WhitePaper theme={theme} />} />
+          {/* Work detail (legacy support) */}
+          <Route path="/works/:id" element={<WorkDetail theme={theme} />} />
+          <Route path="/lab/:id" element={<WorkDetail theme={theme} />} />
+
+          {/* 301 redirects for old routes */}
+          <Route path="/personal" element={<Navigate to="/" replace />} />
+          <Route path="/works" element={<Navigate to="/lab" replace />} />
+          <Route path="/whitepaper" element={<Navigate to="/os" replace />} />
+          <Route path="/architecture" element={<Navigate to="/os" replace />} />
+          <Route path="/journey" element={<Navigate to="/" replace />} />
+          <Route path="/library" element={<Navigate to="/journal" replace />} />
+          <Route path="/reading" element={<Navigate to="/journal" replace />} />
+          <Route path="/exercise" element={<Navigate to="/journal" replace />} />
+          <Route path="/connect" element={<Navigate to="/about" replace />} />
+          <Route path="/content-ops" element={<Navigate to="/lab" replace />} />
+          <Route path="/hub" element={<Navigate to="/lab" replace />} />
+          <Route path="/hub/ops" element={<Navigate to="/lab" replace />} />
+
+          {/* 404 */}
           <Route path="*" element={<NotFound theme={theme} />} />
         </Routes>
-        
+
         <AIAssistant theme={theme} />
       </div>
     </div>

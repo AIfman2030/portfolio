@@ -1,47 +1,25 @@
-// ==================== 网站配置中心 ====================
-// 所有模块的默认配置，支持 localStorage 覆盖
+// ==================== AIfman 网站配置中心 v4 ====================
+// IA 重构 v6: 统一品牌架构，单一叙事线
+// Home → Manifesto → OS → Lab → Journal → About
 
 const DEFAULT_CONFIG = {
   // ===== Hero 区域配置 =====
   hero: {
     enabled: true,
-    brandName: 'AIfman', // 左上角品牌名
+    brandName: 'AIfman',
     tag: '甘肃深山 → AI 自由职业',
-    avatar: '🧑‍💻', // 可以是 emoji 或图片 URL
     name: 'AIfman',
-    title: 'AIfman · 艾弗曼',
-    subtitle: '思想开辟者 · 用 AI 给自己造一条自由的路',
-    motto: '少工作，多赚钱，以书为粮，以路为行',
-    // New Hero fields for six-module redesign
     heroStatement: '重新设计 AI 时代的人生',
-    osTagline: 'AIfman OS',
+    osTagline: 'AIfman',
     osSubtitle: 'AI 时代的人生操作系统',
     btnPrimary: '阅读白皮书',
-    btnSecondary: '我的故事',
-    btnTertiary: '开始体验',
-    // 打字机效果
-    typewriter: {
-      enabled: true,
-      texts: ['AI开发者', '自媒体作者', '终身学习者'],
-      fixedText: '我是',
-      fixedColor: '#D4A574',
-      typingColor: '#2D6A4F',
-      typingSpeed: 100,
-      deleteSpeed: 50,
-      pauseTime: 2000,
-    },
-    buttons: [
-      { label: '阅读白皮书', link: '/whitepaper', icon: 'BookOpen', primary: true },
-      { label: '我的故事', link: '/journey', icon: 'Zap', primary: false },
-      { label: '开始体验', link: '/os', icon: 'Activity', primary: false },
-    ],
+    btnSecondary: '探索 AIfman OS',
+    btnTertiary: '进入 Lab',
   },
 
   // ===== 社交媒体配置 =====
   social: {
     enabled: true,
-    title: '自媒体+AI实验',
-    subtitle: '少工作多赚钱的路径：用AI放大个人产出，一个人干出一个小团队的量',
     platforms: [
       { name: '抖音', icon: '📱', fans: '1200', works: '45', color: '#000000', enabled: true },
       { name: '视频号', icon: '🎬', fans: '800', works: '32', color: '#07C160', enabled: true },
@@ -64,12 +42,6 @@ const DEFAULT_CONFIG = {
     title: 'Why AIfman?',
     subtitle: '因为 AI 时代，旧的人生公式已经失效了。',
     problemTitle: '工作越来越多，自由越来越少',
-    problem: [
-      'AI 本该让人更自由。但现实中，大多数人的工作时间并没有减少——只是换了一种方式忙碌。',
-      '问题不在 AI。问题在于：我们还在用工业时代的思维方式，去使用信息时代的工具。',
-      '旧公式：努力工作 → 升职加薪 → 财务自由。新现实：努力工作 → 更多工作 → 更少自由。',
-    ],
-    conclusion: 'AIfman 是答案。不是另一个「成功学」，而是一套正在运行的、可以被验证的人生操作系统。',
   },
 
   // ===== Dashboard 大盘配置 =====
@@ -81,161 +53,76 @@ const DEFAULT_CONFIG = {
     whitepaper: 'v0.1',
   },
 
-  // ===== 作品展示配置 — Building in Public =====
-  works: {
+  // ===== Lab 产品配置 =====
+  lab: {
     enabled: true,
-    title: 'Building in Public',
-    subtitle: '所有产品都属于 AIfman OS —— AI 时代的人生操作系统，工具只是实践方式',
-    showOnHero: true,
-    // 项目分类
-    categories: [
-      { id: 'all', name: '全部', icon: 'grid', enabled: true },
-      { id: 'writing-os', name: 'Writing OS', icon: 'pen', enabled: true },
-      { id: 'video-os', name: 'Video OS', icon: 'zap', enabled: true },
-      { id: 'os', name: 'AIfman OS', icon: 'brain', enabled: true },
-      { id: 'reading-os', name: 'Reading OS', icon: 'book', enabled: true },
-      { id: 'fitness-os', name: 'Fitness OS', icon: 'activity', enabled: true },
-      { id: 'knowledge-os', name: 'Knowledge OS', icon: 'brain', enabled: true },
-      { id: 'travel-os', name: 'Travel OS', icon: 'map', enabled: true },
-    ],
-    // 开放合作区域
-    collaboration: {
-      enabled: true,
-      title: '开放合作中',
-      subtitle: '寻求 AI 产品开发与出海合作',
-      buttonText: '联系我',
-      buttonLink: '/connect',
-    },
-    items: [
+    title: 'AIfman Lab',
+    subtitle: 'These applications are built to practice AIfman OS.',
+    // 成熟产品（Featured）
+    featured: [
       {
         id: 1,
-        name: 'Writing OS · 内容工坊',
-        desc: '帮助建立持续输出能力的写作系统。选题→金字塔→正文三步向导，AIfman 观察日历，每日内容推送闭环。',
+        name: 'AIfman Write',
+        desc: '帮助建立持续输出能力的写作系统。选题、金字塔、正文三步向导，AIfman 观察日历，每日内容推送闭环。',
         icon: '✍️',
         color: '#6366F1',
         url: 'https://content-studio-two-pink.vercel.app',
         external: true,
         enabled: true,
-        category: 'writing-os',
         features: ['React', 'Vite', 'AIfman 观察日历', '三步向导'],
         images: [
-          'https://placehold.co/600x340/6366F1/ffffff?text=Writing+OS',
+          'https://placehold.co/600x340/6366F1/ffffff?text=AIfman+Write',
           'https://placehold.co/600x340/4F46E5/ffffff?text=Content+Calendar',
-          'https://placehold.co/600x340/4338CA/ffffff?text=Three+Step+Wizard',
         ],
       },
       {
         id: 2,
-        name: 'Video OS · Content2Video',
-        desc: '输入文案一键生成动画视频。11种视觉风格(含3D猫/玄学/都市精英角色动画)，Canvas渲染+AI图片+双TTS+声音复刻+MP4导出。',
+        name: 'AIfman Video',
+        desc: '输入文案一键生成动画视频。多种视觉风格，Canvas 渲染 + AI 图片 + 双 TTS + 声音复刻 + MP4 导出。',
         icon: '🎬',
         color: '#d97706',
         url: 'https://content-to-video.vercel.app',
         external: true,
         enabled: true,
-        category: 'video-os',
-        features: ['Canvas渲染', 'AI图片', '双TTS', '声音复刻', 'MP4导出'],
+        features: ['Canvas渲染', 'AI图片', '双TTS', 'MP4导出'],
         images: [
-          'https://placehold.co/600x340/d97706/ffffff?text=Video+OS',
-          'https://placehold.co/600x340/b45309/ffffff?text=11+Visual+Styles',
-          'https://placehold.co/600x340/92400e/ffffff?text=Voice+Clone+MP4',
+          'https://placehold.co/600x340/d97706/ffffff?text=AIfman+Video',
+          'https://placehold.co/600x340/b45309/ffffff?text=Visual+Styles',
         ],
       },
       {
         id: 3,
-        name: 'AIfman OS · 白皮书',
-        desc: 'AI 时代的人生操作系统方法论。「学习→工作→退休」模型失效，重新配置人生维度。少工作、多赚钱、以书为粮、以路为行。',
-        icon: '📄',
-        color: '#2D6A4F',
-        url: '/manifesto',
-        external: false,
-        enabled: true,
-        category: 'os',
-        features: ['方法论', '白皮书 v0.1', '开放框架'],
-        images: [
-          'https://placehold.co/600x340/2D6A4F/ffffff?text=AIfman+OS',
-          'https://placehold.co/600x340/1B4332/ffffff?text=White+Paper+v0.1',
-        ],
-      },
-      {
-        id: 4,
-        name: 'Rap OS · 科普短视频',
+        name: 'AIfman Rap',
         desc: 'Rap 风格科普短视频生成系统。AI 作词 + Suno 生成 + 动画渲染，把知识用说唱的方式传播出去。',
         icon: '🎤',
         color: '#e11d48',
         url: 'https://content-to-video.vercel.app',
         external: true,
         enabled: true,
-        category: 'video-os',
         features: ['AI作词', 'Suno生成', '动画渲染', '竖屏9:16'],
         images: [
-          'https://placehold.co/600x340/e11d48/ffffff?text=Rap+OS',
-          'https://placehold.co/600x340/be123c/ffffff?text=AI+Suno+Rap',
-        ],
-      },
-      {
-        id: 5,
-        name: 'Reading OS · 读书系统',
-        desc: '以书为粮。读书笔记、摘录金句、年度书单、阅读轨迹。用 AI 提炼每本书的核心认知，形成个人知识图谱。',
-        icon: '📚',
-        color: '#059669',
-        enabled: false,
-        category: 'reading-os',
-        features: ['即将推出', '读书笔记', '知识图谱'],
-        images: [
-          'https://placehold.co/600x340/059669/ffffff?text=Reading+OS',
-        ],
-      },
-      {
-        id: 6,
-        name: 'Fitness OS · 健身系统',
-        desc: '朴素的健身房，跑步记录，运动数据可视化。以路为行，把锻炼变成生活节律的一部分。',
-        icon: '🏃',
-        color: '#dc2626',
-        enabled: false,
-        category: 'fitness-os',
-        features: ['即将推出', '跑步地图', '运动日历'],
-        images: [
-          'https://placehold.co/600x340/dc2626/ffffff?text=Fitness+OS',
-        ],
-      },
-      {
-        id: 7,
-        name: 'Knowledge OS · 知识系统',
-        desc: '个人知识库。碎片灵感自动归档，AI 辅助关联检索，让每个想法都有迹可循。',
-        icon: '🧠',
-        color: '#7c3aed',
-        enabled: false,
-        category: 'knowledge-os',
-        features: ['即将推出', '知识库', 'AI检索'],
-        images: [
-          'https://placehold.co/600x340/7c3aed/ffffff?text=Knowledge+OS',
-        ],
-      },
-      {
-        id: 8,
-        name: 'Travel OS · 行旅系统',
-        desc: '以路为行。城市足迹地图，旅记时间线，把每段旅程沉淀为人生叙事。',
-        icon: '🗺️',
-        color: '#0891b2',
-        enabled: false,
-        category: 'travel-os',
-        features: ['即将推出', '足迹地图', '旅记时间线'],
-        images: [
-          'https://placehold.co/600x340/0891b2/ffffff?text=Travel+OS',
+          'https://placehold.co/600x340/e11d48/ffffff?text=AIfman+Rap',
         ],
       },
     ],
+    // Coming Soon
+    comingSoon: [
+      { id: 10, name: 'AIfman Reader', desc: '以书为粮。读书笔记、摘录金句、年度书单、阅读轨迹。', icon: '📚', color: '#059669' },
+      { id: 11, name: 'AIfman Knowledge', desc: '个人知识库。碎片灵感自动归档，AI 辅助关联检索。', icon: '🧠', color: '#7c3aed' },
+      { id: 12, name: 'AIfman Agent', desc: 'AI 智能体。自动化运营，一个人 + AI = 一个小团队。', icon: '🤖', color: '#0891b2' },
+      { id: 13, name: 'AIfman Fitness', desc: '朴素的健身房。跑步记录，运动数据可视化。', icon: '🏃', color: '#dc2626' },
+      { id: 14, name: 'AIfman Travel', desc: '以路为行。城市足迹地图，旅记时间线。', icon: '🗺️', color: '#ca8a04' },
+      { id: 15, name: 'AIfman Space', desc: 'AIfman OS 的现实运行空间。阅读、运动、创造、交流。', icon: '🏠', color: '#4f46e5' },
+    ],
   },
 
-  // ===== 读书模块配置 =====
+  // ===== 读书模块配置（Journal 引用）=====
   reading: {
     enabled: true,
     title: '读书 · 以书为粮',
     subtitle: '读有所思，思有所得',
     overview: {
       enabled: true,
-      image: 'https://placehold.co/800x400/6366F1/ffffff?text=Reading+Journey+2026',
       target: 24,
       total: 12,
       pages: 3680,
@@ -248,60 +135,15 @@ const DEFAULT_CONFIG = {
       cover: '📚',
       progress: 68,
       summary: '财富是睡觉时也能赚钱的资产，代码和媒体是普通人的杠杆。',
-      articleUrl: '/reading/naval-almanac',
     },
     records: [
-      {
-        id: 1,
-        name: '穷查理宝典',
-        cover: '📖',
-        summary: '多元思维模型是理解世界的工具箱，掌握80-90个重要模型就能解决大部分问题。',
-        note: '逆向思维、复利效应、能力圈边界',
-        articleUrl: '/reading/poor-charlies-almanack',
-        readAt: '2026-03-15',
-        rating: 5,
-        pages: 580,
-        enabled: true,
-        articleTopic: '',
-        articleOutline: '',
-        articleContent: '',
-        articleUpdatedAt: '',
-      },
-      {
-        id: 2,
-        name: '原则',
-        cover: '📖',
-        summary: '极度透明 + 极度求真 = 高效决策。把决策过程系统化，避免重复犯错。',        note: '痛苦+反思=进步，可信度加权决策',
-        articleUrl: '/reading/principles',
-        readAt: '2026-02-20',
-        rating: 5,
-        pages: 592,
-        enabled: true,
-        articleTopic: '',
-        articleOutline: '',
-        articleContent: '',
-        articleUpdatedAt: '',
-      },
-      {
-        id: 3,
-        name: '黑天鹅',
-        cover: '📖',
-        summary: '世界由极端、未知、小概率事件主导。不要预测，要构建抗脆弱性。',
-        note: '极端斯坦、非线性、杠铃策略',
-        articleUrl: '/reading/black-swan',
-        readAt: '2026-01-10',
-        rating: 4,
-        pages: 450,
-        enabled: true,
-        articleTopic: '',
-        articleOutline: '',
-        articleContent: '',
-        articleUpdatedAt: '',
-      },
+      { id: 1, name: '穷查理宝典', cover: '📖', summary: '多元思维模型是理解世界的工具箱。', readAt: '2026-03-15', rating: 5, pages: 580 },
+      { id: 2, name: '原则', cover: '📖', summary: '极度透明 + 极度求真 = 高效决策。', readAt: '2026-02-20', rating: 5, pages: 592 },
+      { id: 3, name: '黑天鹅', cover: '📖', summary: '世界由极端、未知、小概率事件主导。', readAt: '2026-01-10', rating: 4, pages: 450 },
     ],
   },
 
-  // ===== 跑步模块配置 =====
+  // ===== 跑步模块配置（Journal 引用）=====
   exercise: {
     enabled: true,
     title: '锻炼 · 以路为行',
@@ -314,10 +156,8 @@ const DEFAULT_CONFIG = {
     },
     trajectory: {
       enabled: true,
-      image: 'https://placehold.co/800x400/2D6A4F/ffffff?text=Running+Trajectory+Map',
       title: '跑步轨迹全貌',
       subtitle: '📍 兰州 → 天水 → 西安',
-      description: '从甘肃深山出发，一路向东。每一步都是向前的路，每一公里都是自由的积累。',
       cities: [
         { name: '兰州', lng: 103.73, lat: 36.03 },
         { name: '天水', lng: 105.72, lat: 34.58 },
@@ -327,77 +167,28 @@ const DEFAULT_CONFIG = {
         { name: '北京', lng: 116.40, lat: 39.90 },
         { name: '上海', lng: 121.47, lat: 31.23 },
       ],
-      routes: [
-        { from: '兰州', to: '天水', date: '2025-09', distance: 340 },
-        { from: '天水', to: '西安', date: '2025-12', distance: 400 },
-      ],
     },
     records: [
-      {
-        id: 1,
-        date: '2026-05-07',
-        distance: 5.2,
-        duration: '32:15',
-        pace: '6\'12"',
-        image: 'https://placehold.co/400x300/40916C/ffffff?text=Morning+Run',
-        note: '晨跑，空气很好，听了《纳瓦尔宝典》的有声书。',
-        articleUrl: '/exercise/morning-run-0507',
-        enabled: true,
-      },
-      {
-        id: 2,
-        date: '2026-05-05',
-        distance: 8.0,
-        duration: '52:30',
-        pace: '6\'33"',
-        image: 'https://placehold.co/400x300/52B788/ffffff?text=Evening+Run',
-        note: '傍晚跑，状态一般，但坚持下来了。跑步就是和自己的对话。',
-        articleUrl: '/exercise/evening-run-0505',
-        enabled: true,
-      },
-      {
-        id: 3,
-        date: '2026-05-02',
-        distance: 10.0,
-        duration: '65:00',
-        pace: '6\'30"',
-        image: 'https://placehold.co/400x300/74C69D/ffffff?text=Weekend+Long+Run',
-        note: '周末长距离，突破10公里。最后一公里冲刺，感觉还能再跑。',
-        articleUrl: '/exercise/weekend-longrun-0502',
-        enabled: true,
-      },
+      { id: 1, date: '2026-05-07', distance: 5.2, duration: '32:15', pace: '6\'12"', note: '晨跑，听了《纳瓦尔宝典》有声书。' },
+      { id: 2, date: '2026-05-05', distance: 8.0, duration: '52:30', pace: '6\'33"', note: '傍晚跑，状态一般，但坚持下来了。' },
+      { id: 3, date: '2026-05-02', distance: 10.0, duration: '65:00', pace: '6\'30"', note: '周末长距离，突破10公里。' },
     ],
   },
 
-  // ===== 关于我配置 =====
+  // ===== About 配置 =====
   about: {
     enabled: true,
-    title: '联系 AIfman',
-    subtitle: '选择你喜欢的方式，随时找我聊聊',
-    
-    // 主视觉背景图
-    heroImage: '',
-    
-    // 二维码（base64 或 URL）
-    qrcodes: {
-      wechat: '',           // 个人微信二维码
-      wechatOfficial: '',   // 公众号二维码
-    },
-    
-    // 快捷链接（底部胶囊按钮）
+    title: 'About AIfman',
+    subtitle: '为什么是你？',
+    email: 'xiaofu@example.com',
+    location: '中国 · 甘肃',
+    copyright: '',
     quickLinks: [
       { icon: 'feishu', label: '飞书知识库', url: '#' },
       { icon: 'twitter', label: 'X (Twitter)', url: 'https://twitter.com/xiaofu' },
       { icon: 'github', label: 'GitHub', url: 'https://github.com/xiaofu' },
       { icon: 'location', label: '中国 · 甘肃', url: null },
     ],
-    
-    // 联系方式
-    email: 'xiaofu@example.com',
-    location: '中国 · 甘肃',
-    copyright: '',
-    
-    // 社交图标（底部圆形图标行）
     contacts: [
       { name: 'GitHub', icon: 'github', url: 'https://github.com/xiaofu', enabled: true },
       { name: '推特', icon: 'twitter', url: 'https://twitter.com/xiaofu', enabled: true },
@@ -409,25 +200,22 @@ const DEFAULT_CONFIG = {
   // ===== 主题配置 =====
   theme: {
     primaryColor: '#2D6A4F',
-    darkMode: 'auto', // 'light' | 'dark' | 'auto'
+    darkMode: 'auto',
   },
 }
 
 // ==================== 配置管理工具 ====================
 
-const CONFIG_KEY = 'portfolio_config_v3' // v3: 修复 id 重复导致渲染异常
+const CONFIG_KEY = 'portfolio_config_v4' // v4: IA 重构 v6，统一品牌架构
 
 export function getConfig() {
   if (typeof window === 'undefined') return DEFAULT_CONFIG
-  
+
   try {
     const saved = localStorage.getItem(CONFIG_KEY)
     if (saved) {
       const parsed = JSON.parse(saved)
-      // 深度合并：用 DEFAULT_CONFIG 补全 parsed 中缺失的字段
-      // 这样新增配置字段时，老用户的 localStorage 也能自动补全
       const merged = deepMerge(DEFAULT_CONFIG, parsed)
-      // 如果合并后有变化（说明 DEFAULT_CONFIG 新增了字段），回写 localStorage
       if (JSON.stringify(merged) !== JSON.stringify(parsed)) {
         localStorage.setItem(CONFIG_KEY, JSON.stringify(merged))
       }
@@ -435,11 +223,9 @@ export function getConfig() {
     }
   } catch (e) {
     console.error('Failed to load config:', e)
-    // 数据损坏时清空 localStorage，下次进入用默认值
     try { localStorage.removeItem(CONFIG_KEY) } catch {}
   }
-  
-  // 首次加载，或数据损坏，保存默认配置到 localStorage
+
   const initial = JSON.parse(JSON.stringify(DEFAULT_CONFIG))
   try {
     localStorage.setItem(CONFIG_KEY, JSON.stringify(initial))
@@ -451,10 +237,8 @@ export function getConfig() {
 
 export function saveConfig(config) {
   if (typeof window === 'undefined') return
-  
   try {
     localStorage.setItem(CONFIG_KEY, JSON.stringify(config))
-    // 通知同标签页的页面更新配置
     window.dispatchEvent(new Event('configUpdated'))
     return true
   } catch (e) {
@@ -474,7 +258,7 @@ export function exportConfig() {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `portfolio-config-${new Date().toISOString().split('T')[0]}.json`
+  a.download = `aifman-config-${new Date().toISOString().split('T')[0]}.json`
   a.click()
   URL.revokeObjectURL(url)
 }
@@ -496,10 +280,8 @@ export function importConfig(file) {
   })
 }
 
-// 深度合并工具
 function deepMerge(defaults, overrides) {
   const result = { ...defaults }
-  
   for (const key in overrides) {
     if (overrides[key] !== null && typeof overrides[key] === 'object' && !Array.isArray(overrides[key])) {
       result[key] = deepMerge(defaults[key] || {}, overrides[key])
@@ -507,27 +289,19 @@ function deepMerge(defaults, overrides) {
       result[key] = overrides[key]
     }
   }
-  
   return result
 }
 
-// Hook for React
 export function useSiteConfig() {
   const [config, setConfigState] = useState(() => getConfig())
-  
   const setConfig = (newConfig) => {
     setConfigState(newConfig)
     saveConfig(newConfig)
   }
-  
   const updateModule = (moduleName, moduleConfig) => {
-    const updated = {
-      ...config,
-      [moduleName]: { ...config[moduleName], ...moduleConfig },
-    }
+    const updated = { ...config, [moduleName]: { ...config[moduleName], ...moduleConfig } }
     setConfig(updated)
   }
-  
   return { config, setConfig, updateModule, reset: resetConfig }
 }
 
