@@ -415,7 +415,7 @@ const DEFAULT_CONFIG = {
 
 // ==================== 配置管理工具 ====================
 
-const CONFIG_KEY = 'portfolio_config_v1'
+const CONFIG_KEY = 'portfolio_config_v2' // v2: 强制刷新，修复作品列表缺失
 
 export function getConfig() {
   if (typeof window === 'undefined') return DEFAULT_CONFIG
