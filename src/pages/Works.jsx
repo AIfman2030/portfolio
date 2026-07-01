@@ -170,7 +170,7 @@ function Sidebar({ categories, activeCategory, onCategoryChange, searchQuery, on
         </div>
         <div>
           <div className="font-bold text-lg" style={{ color: text }}>AIfman</div>
-          <div className="text-xs" style={{ color: muted }}>PORTFOLIO</div>
+          <div className="text-xs" style={{ color: muted }}>BUILDING IN PUBLIC</div>
         </div>
       </div>
 
@@ -272,7 +272,7 @@ export default function Works({ theme }) {
   
   const worksConfig = config.works || {}
   const allWorks = (worksConfig.items || []).filter(w => w.enabled !== false)
-  const categories = worksConfig.categories || [{ id: 'all', name: '全部作品', icon: 'grid', enabled: true }]
+  const categories = worksConfig.categories || [{ id: 'all', name: '全部', icon: 'grid', enabled: true }]
   
   // 状态
   const [activeCategory, setActiveCategory] = useState('all')
@@ -325,13 +325,13 @@ export default function Works({ theme }) {
             {/* 标题区 */}
             <div className="mb-10">
               <h1 className="font-serif text-3xl md:text-5xl font-bold mb-3" style={{ color: text }}>
-                {worksConfig.title || '作品集'}
+                {worksConfig.title || 'Building in Public'}
               </h1>
               <p className="text-base" style={{ color: muted }}>
-                {worksConfig.subtitle || '用 AI 放大个人产出，一个人干出一个小团队的量'}
+                {worksConfig.subtitle || '所有产品都属于 AIfman OS 的不同应用层'}
               </p>
               <div className="mt-4 text-sm" style={{ color: muted }}>
-                共 {filteredWorks.length} 个精选项目
+                共 {filteredWorks.length} 个项目 · 持续构建中
               </div>
             </div>
 
@@ -349,6 +349,36 @@ export default function Works({ theme }) {
                 ))}
               </div>
             )}
+
+            {/* AIfman OS 体系声明 */}
+            <div 
+              className="rounded-2xl p-8 mt-12 text-center"
+              style={{ background: isDark ? 'rgba(45,106,79,0.08)' : 'rgba(45,106,79,0.04)', border: `1px solid ${isDark ? 'rgba(45,106,79,0.2)' : 'rgba(45,106,79,0.1)'}` }}
+            >
+              <h3 className="font-serif text-xl font-bold mb-3" style={{ color: text }}>
+                AIfman 不是在做 AI 工具
+              </h3>
+              <p className="text-sm leading-relaxed max-w-2xl mx-auto" style={{ color: muted }}>
+                我们是在构建 AI 时代的人生操作系统，而工具只是这套系统的实践方式。
+                Writing OS、Video OS 只是开始。未来还有 Reading OS、Fitness OS、Knowledge OS、Travel OS……
+                它们不再是彼此独立的产品，而是 AIfman OS 的不同应用层。
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-2 mt-5">
+                {['Writing OS', 'Video OS', 'Reading OS', 'Fitness OS', 'Knowledge OS', 'Travel OS'].map((name, i) => (
+                  <span 
+                    key={name}
+                    className="px-3 py-1.5 rounded-full text-xs font-medium"
+                    style={{ 
+                      background: i < 2 ? accent : (isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'),
+                      color: i < 2 ? '#fff' : muted,
+                      border: `1px solid ${i < 2 ? accent : border}`,
+                    }}
+                  >
+                    {name}{i < 2 ? '' : ' · soon'}
+                  </span>
+                ))}
+              </div>
+            </div>
 
             {/* 合作区域 */}
             <CollaborationSection 

@@ -144,6 +144,7 @@ export default function HomeNew({ theme }) {
   const readingConfig = config.reading || {}
   const exerciseConfig = config.exercise || {}
   const aboutConfig = config.about || {}
+  const socialConfig = config.social || {}
   const capabilitiesConfig = config.homeCapabilities || {}
 
   const enabledWorks = (worksConfig.items || []).filter(w => w.enabled !== false)
@@ -252,6 +253,40 @@ export default function HomeNew({ theme }) {
       )}
 
       {/* ==================================================== */}
+      {/* SECTION 1.5: 社交媒体粉丝数据 */}
+      {/* ==================================================== */}
+      {socialConfig.enabled !== false && (socialConfig.platforms || []).filter(p => p.enabled !== false).length > 0 && (
+        <section className="py-10 md:py-14 px-4 sm:px-6" style={{ background: altBg }}>
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-6 md:mb-8">
+              <h2 className="font-serif text-xl md:text-2xl font-bold mb-2" style={{ color: text }}>
+                {socialConfig.title || '自媒体+AI实验'}
+              </h2>
+              <p className="text-sm" style={{ color: muted }}>
+                {socialConfig.subtitle || ''}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {(socialConfig.platforms || []).filter(p => p.enabled !== false).map((platform, idx) => (
+                <div key={idx}
+                  className="rounded-xl p-5 text-center transition-all hover:-translate-y-1 hover:shadow-lg"
+                  style={{
+                    background: cardBg,
+                    border: `1px solid ${border}`,
+                  }}>
+                  <div className="text-3xl mb-2">{platform.icon}</div>
+                  <div className="font-semibold text-base mb-1" style={{ color: text }}>{platform.name}</div>
+                  <div className="font-bold text-2xl" style={{ color: platform.color || accent }}>{platform.fans}</div>
+                  <div className="text-xs mt-1" style={{ color: muted }}>粉丝 · {platform.works}作品</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ==================================================== */}
       {/* SECTION 2: 我能做什么 — 能力卡片 */}
       {/* ==================================================== */}
       {capabilities.length > 0 && (
@@ -298,10 +333,10 @@ export default function HomeNew({ theme }) {
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-6 md:mb-10 gap-3">
               <div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold mb-2" style={{ color: text }}>
-                  {worksConfig.title || '精选作品'}
+                  {worksConfig.title || 'Building in Public'}
                 </h2>
                 <p className="text-sm" style={{ color: muted }}>
-                  {worksConfig.subtitle || '一些我做过的事情'}
+                  {worksConfig.subtitle || '所有产品都属于 AIfman OS'}
                 </p>
               </div>
               <Link to="/works" className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all hover:opacity-80"

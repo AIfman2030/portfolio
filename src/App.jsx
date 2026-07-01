@@ -20,6 +20,7 @@ import ContentOps from './pages/ContentOps'
 import Hub from './pages/Hub'
 import HubOps from './pages/HubOps'
 import Library from './pages/Library'
+import WhitePaper from './pages/WhitePaper'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -79,6 +80,7 @@ export default function App() {
           <Route path="/content-ops" element={<ContentOps theme={theme} />} />
           <Route path="/hub" element={<Hub theme={theme} />} />
           <Route path="/hub/ops" element={<HubOps theme={theme} />} />
+          <Route path="/whitepaper" element={<WhitePaper theme={theme} />} />
           <Route path="*" element={<NotFound theme={theme} />} />
         </Routes>
         

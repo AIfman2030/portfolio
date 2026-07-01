@@ -20,7 +20,7 @@ export default function Landing({ theme }) {
       to: '/os',
       icon: Brain,
       title: 'AIfman OS',
-      subtitle: '一套运行在 AI 之上的\n个人操作系统',
+      subtitle: 'AI 时代的人生操作系统\n工具只是实践方式',
       desc: '思想体系 · 运转逻辑 · 运行日志',
     },
     {
@@ -28,7 +28,7 @@ export default function Landing({ theme }) {
       icon: User,
       title: '关于 AIfman',
       subtitle: '以书为粮，以路为行',
-      desc: '读书 · 跑步 · 自媒体 · 作品集',
+      desc: '读书 · 跑步 · 自媒体 · Building in Public',
     },
   ]
 
@@ -43,7 +43,7 @@ export default function Landing({ theme }) {
             {brandName}
           </h1>
           <p className="text-sm md:text-base" style={{ color: muted }}>
-            探索思想系统，或了解创始人
+            AIfman 不是在做 AI 工具。我们是在构建 AI 时代的人生操作系统。
           </p>
         </div>
 

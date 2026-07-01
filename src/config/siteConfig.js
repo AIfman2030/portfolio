@@ -31,7 +31,7 @@ const DEFAULT_CONFIG = {
       pauseTime: 2000,
     },
     buttons: [
-      { label: '阅读白皮书', link: '/manifesto', icon: 'BookOpen', primary: true },
+      { label: '阅读白皮书', link: '/whitepaper', icon: 'BookOpen', primary: true },
       { label: '我的故事', link: '/journey', icon: 'Zap', primary: false },
       { label: '开始体验', link: '/os', icon: 'Activity', primary: false },
     ],
@@ -48,6 +48,14 @@ const DEFAULT_CONFIG = {
       { name: '快手', icon: '🎯', fans: '600', works: '28', color: '#FF4906', enabled: true },
       { name: '公众号', icon: '📝', fans: '350', works: '15', color: '#2D6A4F', enabled: true },
     ],
+  },
+
+  // ===== White Paper 白皮书配置 =====
+  whitepaper: {
+    enabled: true,
+    version: 'v0.1',
+    title: 'AIfman OS White Paper',
+    subtitle: 'AI时代的人生操作系统',
   },
 
   // ===== Manifesto 宣言配置 =====
@@ -73,17 +81,17 @@ const DEFAULT_CONFIG = {
     whitepaper: 'v0.1',
   },
 
-  // ===== 作品展示配置 =====
+  // ===== 作品展示配置 — Building in Public =====
   works: {
     enabled: true,
-    title: '作品集',
-    subtitle: '用 AI 放大个人产出，一个人干出一个小团队的量',
+    title: 'Building in Public',
+    subtitle: '所有产品都属于 AIfman OS —— AI 时代的人生操作系统，工具只是实践方式',
     showOnHero: true,
-    // 项目分类（用于左侧筛选）
+    // 项目分类
     categories: [
-      { id: 'all', name: '全部作品', icon: 'grid', enabled: true },
-      { id: 'ai-tools', name: 'AI 工具', icon: 'zap', enabled: true },
-      { id: 'content', name: '内容创作', icon: 'pen', enabled: true },
+      { id: 'all', name: '全部', icon: 'grid', enabled: true },
+      { id: 'writing-os', name: 'Writing OS', icon: 'pen', enabled: true },
+      { id: 'video-os', name: 'Video OS', icon: 'zap', enabled: true },
       { id: 'automation', name: '自动化', icon: 'settings', enabled: true },
     ],
     // 开放合作区域
@@ -97,34 +105,34 @@ const DEFAULT_CONFIG = {
     items: [
       {
         id: 1,
-        name: '多Agent内容创作运营系统',
-        desc: '7个AI Agent 24小时自动化运营，选题→文案→发布→复盘全链路',
-        icon: '🤖',
+        name: 'Writing OS · 内容工坊',
+        desc: '帮助建立持续输出能力的写作系统。选题→金字塔→正文三步向导，AIfman 观察日历，每日内容推送闭环。',
+        icon: '✍️',
         color: '#6366F1',
-        url: '/works',
-        external: false,
+        url: 'https://content-studio-two-pink.vercel.app',
+        external: true,
         enabled: true,
-        category: 'automation',
-        features: ['React', 'Supabase', 'AI评审'],
+        category: 'writing-os',
+        features: ['React', 'Vite', 'AIfman 观察日历', '三步向导'],
         images: [
-          'https://placehold.co/600x340/6366F1/ffffff?text=Agent+Dashboard',
-          'https://placehold.co/600x340/4F46E5/ffffff?text=Content+Flow',
-          'https://placehold.co/600x340/4338CA/ffffff?text=Analytics',
+          'https://placehold.co/600x340/6366F1/ffffff?text=Writing+OS',
+          'https://placehold.co/600x340/4F46E5/ffffff?text=Content+Calendar',
+          'https://placehold.co/600x340/4338CA/ffffff?text=Three+Step+Wizard',
         ],
       },
       {
         id: 2,
-        name: 'Content2Video · 内容转视频',
-        desc: '输入文案一键生成动画视频，11种视觉风格(含3D猫/玄学/都市精英角色动画)，Canvas渲染+AI图片+阿里/MiniMax双TTS+声音复刻+MP4导出',
+        name: 'Video OS · Content2Video',
+        desc: '输入文案一键生成动画视频。11种视觉风格(含3D猫/玄学/都市精英角色动画)，Canvas渲染+AI图片+双TTS+声音复刻+MP4导出。帮助传播思想。',
         icon: '🎬',
         color: '#d97706',
         url: 'https://content-to-video.vercel.app',
         external: true,
         enabled: true,
-        category: 'ai-tools',
+        category: 'video-os',
         features: ['React', 'Canvas', 'TTS', 'FFmpeg', 'VoiceClone'],
         images: [
-          'https://placehold.co/600x340/d97706/ffffff?text=Content2Video',
+          'https://placehold.co/600x340/d97706/ffffff?text=Video+OS',
           'https://placehold.co/600x340/b45309/ffffff?text=11+Visual+Styles',
           'https://placehold.co/600x340/92400e/ffffff?text=Voice+Clone+MP4',
         ],

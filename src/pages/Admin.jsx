@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { 
   Save, RotateCcw, Download, Upload, Eye, EyeOff, 
   Plus, Trash2, GripVertical, ChevronDown, ChevronRight,
-  User, BookOpen, Activity, Briefcase, Share2, Settings, Palette
+  User, BookOpen, Activity, Briefcase, Share2, Settings, Palette, FileText, LayoutDashboard
 } from 'lucide-react'
 import { getConfig, saveConfig, resetConfig, exportConfig, importConfig } from '../config/siteConfig'
 import ImageUploader, { AvatarUploader } from '../components/ImageUploader'
@@ -21,6 +21,7 @@ const MODULE_ICONS = {
   theme: Palette,
   manifesto: FileText,
   dashboard: LayoutDashboard,
+  whitepaper: FileText,
 }
 
 // 模块标题映射
@@ -34,6 +35,7 @@ const MODULE_TITLES = {
   theme: '主题设置',
   manifesto: 'Manifesto 宣言',
   dashboard: 'Dashboard 大盘',
+  whitepaper: '白皮书',
 }
 
 export default function Admin({ theme }) {
@@ -1786,6 +1788,54 @@ export default function Admin({ theme }) {
                   style={{ borderColor: border, background: cardBg, color: text }}
                 />
               </FormGroup>
+            </ModuleSection>
+          )}
+
+          {activeModule === 'whitepaper' && (
+            <ModuleSection title="白皮书配置" description="AIfman OS White Paper 版本与内容管理">
+              <FormGroup label="启用模块">
+                <Toggle 
+                  checked={config.whitepaper?.enabled !== false} 
+                  onChange={() => updateField('whitepaper', 'enabled', !(config.whitepaper?.enabled !== false))}
+                />
+              </FormGroup>
+
+              <FormGroup label="版本号">
+                <input
+                  type="text"
+                  value={config.whitepaper?.version || ''}
+                  onChange={(e) => updateField('whitepaper', 'version', e.target.value)}
+                  placeholder="如：v0.1"
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+
+              <FormGroup label="标题">
+                <input
+                  type="text"
+                  value={config.whitepaper?.title || ''}
+                  onChange={(e) => updateField('whitepaper', 'title', e.target.value)}
+                  placeholder="如：AIfman OS White Paper"
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+
+              <FormGroup label="副标题">
+                <input
+                  type="text"
+                  value={config.whitepaper?.subtitle || ''}
+                  onChange={(e) => updateField('whitepaper', 'subtitle', e.target.value)}
+                  placeholder="如：AI时代的人生操作系统"
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+
+              <div className="text-xs mt-4 p-3 rounded-lg" style={{ background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)', color: muted }}>
+                💡 白皮书正文内容在 <code>WhitePaper.jsx</code> 中维护。版本号更新后，页面会自动显示新版本。后续迭代可在代码中更新正文内容。
+              </div>
             </ModuleSection>
           )}
 

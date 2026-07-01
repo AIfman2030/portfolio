@@ -52,18 +52,19 @@ export default function Nav({ theme, onThemeToggle }) {
 
   // Mode detection
   const isPersonalMode = path === '/personal' || path === '/reading' || path === '/exercise' || path.startsWith('/works') || path === '/connect'
-  const isOSMode = path === '/os' || path === '/manifesto' || path === '/architecture' || path === '/library'
+  const isOSMode = path === '/os' || path === '/manifesto' || path === '/architecture' || path === '/library' || path === '/whitepaper'
   const isLanding = path === '/'
 
-  // Personal line: same as old site — just 首页 + 作品集
+  // Personal line: 首页 + Building in Public
   const links = isPersonalMode
     ? [
         { to: '/personal', label: '首页' },
-        { to: '/works',     label: '作品集' },
+        { to: '/works',     label: 'Building in Public' },
       ]
     : [
         { to: '/os',           label: 'Home' },
         { to: '/manifesto',    label: 'Manifesto' },
+        { to: '/whitepaper',    label: '白皮书' },
         { to: '/architecture', label: 'OS 架构' },
         { to: '/library',      label: 'Proof' },
       ]
