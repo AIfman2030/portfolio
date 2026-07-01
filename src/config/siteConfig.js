@@ -174,7 +174,7 @@ const DEFAULT_CONFIG = {
         ],
       },
       {
-        id: 3,
+        id: 5,
         name: 'Reading OS · 读书系统',
         desc: '以书为粮。读书笔记、摘录金句、年度书单、阅读轨迹。用 AI 提炼每本书的核心认知，形成个人知识图谱。',
         icon: '📚',
@@ -187,7 +187,7 @@ const DEFAULT_CONFIG = {
         ],
       },
       {
-        id: 4,
+        id: 6,
         name: 'Fitness OS · 健身系统',
         desc: '朴素的健身房，跑步记录，运动数据可视化。以路为行，把锻炼变成生活节律的一部分。',
         icon: '🏃',
@@ -200,7 +200,7 @@ const DEFAULT_CONFIG = {
         ],
       },
       {
-        id: 5,
+        id: 7,
         name: 'Knowledge OS · 知识系统',
         desc: '个人知识库。碎片灵感自动归档，AI 辅助关联检索，让每个想法都有迹可循。',
         icon: '🧠',
@@ -213,7 +213,7 @@ const DEFAULT_CONFIG = {
         ],
       },
       {
-        id: 6,
+        id: 8,
         name: 'Travel OS · 行旅系统',
         desc: '以路为行。城市足迹地图，旅记时间线，把每段旅程沉淀为人生叙事。',
         icon: '🗺️',
@@ -415,7 +415,7 @@ const DEFAULT_CONFIG = {
 
 // ==================== 配置管理工具 ====================
 
-const CONFIG_KEY = 'portfolio_config_v2' // v2: 强制刷新，修复作品列表缺失
+const CONFIG_KEY = 'portfolio_config_v3' // v3: 修复 id 重复导致渲染异常
 
 export function getConfig() {
   if (typeof window === 'undefined') return DEFAULT_CONFIG
