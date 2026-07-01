@@ -220,7 +220,7 @@ const DEFAULT_CONFIG = {
 
 // ==================== 配置管理工具 ====================
 
-const CONFIG_KEY = 'portfolio_config_v4' // v4: IA 重构 v6，统一品牌架构
+const CONFIG_KEY = 'portfolio_config_v5' // v5: add AIfman Animate to Featured
 
 export function getConfig() {
   if (typeof window === 'undefined') return DEFAULT_CONFIG
