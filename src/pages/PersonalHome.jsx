@@ -573,7 +573,7 @@ export default function HomeNew({ theme }) {
             </div>
 
             <p className="text-xs" style={{ color: muted }}>
-              {aboutConfig.copyright || `© ${new Date().getFullYear()} ${heroConfig.name || '小福'}. All rights reserved.`}
+              {aboutConfig.copyright || `© ${new Date().getFullYear()} AIfman. All rights reserved.`}
             </p>
           </div>
         </section>

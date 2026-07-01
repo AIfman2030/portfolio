@@ -14,7 +14,7 @@ export default function Connect({ theme }) {
   const cardBg = isDark ? 'rgba(22,27,34,0.9)' : 'rgba(255,255,255,0.9)'
   const accent = config.theme?.primaryColor || '#2D6A4F'
 
-  const name = config.hero?.name || '小福'
+  const name = config.hero?.name || 'AIfman'
   const title = about.title || `联系${name}`
   const subtitle = about.subtitle || '选择你喜欢的方式，随时找我聊聊'
   const email = about.email || 'xiaofu@example.com'

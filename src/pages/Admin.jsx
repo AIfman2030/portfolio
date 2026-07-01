@@ -1472,7 +1472,7 @@ export default function Admin({ theme }) {
               <FormGroup label="页面标题">
                 <input
                   type="text"
-                  value={config.about?.title || '联系小福'}
+                  value={config.about?.title || '联系 AIfman'}
                   onChange={(e) => updateField('about', 'title', e.target.value)}
                   className="w-full px-4 py-2 rounded-lg border text-sm"
                   style={{ borderColor: border, background: cardBg, color: text }}
@@ -1563,7 +1563,7 @@ export default function Admin({ theme }) {
                   type="text"
                   value={config.about?.copyright || ''}
                   onChange={(e) => updateField('about', 'copyright', e.target.value)}
-                  placeholder={`© ${new Date().getFullYear()} 小福. All rights reserved.`}
+                  placeholder={`© ${new Date().getFullYear()} AIfman. All rights reserved.`}
                   className="w-full px-4 py-2 rounded-lg border text-sm"
                   style={{ borderColor: border, background: cardBg, color: text }}
                 />
