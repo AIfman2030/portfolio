@@ -91,10 +91,11 @@ export default function Nav({ theme, onThemeToggle }) {
 
         <Link
           to={brandTo}
-          className="font-serif text-xl font-bold tracking-tight"
+          className="font-serif text-xl font-bold tracking-tight flex items-center gap-2"
           style={{ color: textColor }}
           onClick={() => setMenuOpen(false)}
         >
+          <img src="/aifman-logo.jpg" alt="AIfman" className="w-8 h-8 rounded-full object-cover" />
           {brandName}
         </Link>
 

@@ -36,6 +36,12 @@ export default function Landing({ theme }) {
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center" style={{ background: bg }}>
       <div className="w-full max-w-3xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
+          <img 
+            src="/aifman-logo.jpg" 
+            alt="AIfman Logo" 
+            className="w-24 h-24 md:w-32 md:h-32 rounded-full mx-auto mb-5 object-cover"
+            style={{ border: `2px solid ${border}` }}
+          />
           <h1
             className="font-serif text-3xl md:text-4xl font-bold mb-3"
             style={{ color: text }}
