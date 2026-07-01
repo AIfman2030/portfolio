@@ -2,8 +2,8 @@ export const DEFAULT_CONFIG = {
 
   // ==================== 站点基础信息 ====================
   site: {
-    title: '小福老师',
-    subtitle: 'AI探索者 · 西工大硕士',
+    title: 'AIfman',
+    subtitle: 'AI 时代的社会观察者',
     avatar: '/avatar.jpg',
     avatarBase64: '',
   },
@@ -155,7 +155,7 @@ export const DEFAULT_CONFIG = {
     subtitle: '几道题，读懂一个人',
     questions: [
       {
-        question: '小福老师小时候在哪里长大？',
+        question: 'AIfman 小时候在哪里长大？',
         options: [
           { label: '西安城里', reveal: '不是哦，是甘肃深山，放牛捡粪烧土豆的那种。' },
           { label: '甘肃深山', reveal: '对！甘肃陇山，外婆陪着他长大，那是世界上最温暖的地方。' },
@@ -214,7 +214,7 @@ export const DEFAULT_CONFIG = {
   // ==================== Footer ====================
   footer: {
     tagline:   '以书为粮，以路为行。',
-    copyright: '© 2026 生活的小虾 · 小福老师',
+    copyright: '© 2026 AIfman. All rights reserved.',
   },
 
   // ==================== 作品中心 Hub ====================

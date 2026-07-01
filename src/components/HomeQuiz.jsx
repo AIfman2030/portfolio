@@ -4,7 +4,7 @@ import { ChevronRight, RotateCcw } from 'lucide-react'
 
 const DEFAULT_QUESTIONS = [
   {
-    question: '小福老师小时候在哪里长大？',
+    question: 'AIfman 小时候在哪里长大？',
     options: [
       { label: '西安城里', reveal: '不是哦，是甘肃深山，放牛捡粪烧土豆的那种。' },
       { label: '甘肃深山', reveal: '对！甘肃陇山，外婆陪着他长大，那是世界上最温暖的地方。' },
@@ -276,7 +276,7 @@ export default function HomeQuiz({ theme }) {
               你已完成答题
             </h3>
             <p className="text-sm mb-8" style={{ color: muted }}>
-              根据你的选择，这是你眼中的「小福老师」
+              根据你的选择，这是你眼中的「AIfman」
             </p>
 
             <div className="space-y-4 mb-8 text-left">

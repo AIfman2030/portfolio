@@ -10,7 +10,7 @@ export default function Footer({ theme }) {
   const cfg = getConfig()
   const f = cfg.footer || {}
   const tagline = f.tagline || '以书为粮，以路为行。'
-  const copyright = f.copyright || '© 2026 生活的小虾 · 小福老师'
+  const copyright = f.copyright || '© 2026 AIfman. All rights reserved.'
 
   return (
     <footer

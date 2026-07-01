@@ -135,7 +135,7 @@ export default function Hero({ theme, lang }) {
                 className="font-serif text-3xl lg:text-4xl font-bold"
                 style={{ color: text }}
               >
-                {site.title || '小福老师'}
+                {site.title || 'AIfman'}
               </h2>
               <p className="text-sm mt-1" style={{ color: muted }}>
                 {site.subtitle || hero.sub?.split('。')[0] || 'AI探索者 · 西安工业大学硕士'}
