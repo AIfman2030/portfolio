@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen } from 'lucide-react'
 import { getConfig } from '../config/siteConfig'
@@ -171,12 +171,15 @@ export default function OS({ theme }) {
               </div>
               <nav className="flex md:flex-col gap-1 overflow-x-auto md:overflow-visible">
                 {SECTIONS.map((s) => (
-                  <a key={s.id}
-                    href={`#${s.id}`}
-                    className="px-3 py-1.5 text-sm rounded-lg transition-all whitespace-nowrap hover:opacity-80"
+                  <button key={s.id}
+                    onClick={() => {
+                      const el = document.getElementById(s.id)
+                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    }}
+                    className="px-3 py-1.5 text-sm rounded-lg transition-all whitespace-nowrap hover:opacity-80 text-left"
                     style={{ color: muted }}>
                     {s.label}
-                  </a>
+                  </button>
                 ))}
               </nav>
             </div>

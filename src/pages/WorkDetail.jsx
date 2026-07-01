@@ -30,7 +30,7 @@ export default function WorkDetail({ theme }) {
           <div className="text-6xl mb-4">🔍</div>
           <h2 className="text-2xl font-bold mb-2" style={{ color: text }}>作品未找到</h2>
           <p className="text-sm mb-6" style={{ color: muted }}>这个作品可能已被移除或不存在</p>
-          <Link to="/works" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium"
+          <Link to="/lab" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium"
             style={{ background: accent, color: '#fff' }}>
             <ArrowLeft size={16} /> 返回作品集
           </Link>
@@ -174,7 +174,7 @@ export default function WorkDetail({ theme }) {
                   查看项目
                 </Link>
               )}
-              <Link to="/works"
+              <Link to="/lab"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium border transition-all"
                 style={{ borderColor: border, color: muted }}>
                 <ArrowLeft size={16} /> 所有作品
