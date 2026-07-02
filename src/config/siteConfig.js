@@ -225,7 +225,7 @@ const DEFAULT_CONFIG = {
 
 // ==================== 配置管理工具 ====================
 
-const CONFIG_KEY = 'portfolio_config_v6' // v6: add WeChat QR code to about
+const CONFIG_KEY = 'portfolio_config_v7' // v7: add Lab admin module + hide admin button
 
 export function getConfig() {
   if (typeof window === 'undefined') return DEFAULT_CONFIG

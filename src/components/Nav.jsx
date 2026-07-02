@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Settings, Sun, Moon, Menu, X } from 'lucide-react'
 import { getConfig } from '../config/siteConfig'
@@ -41,6 +41,18 @@ export default function Nav({ theme, onThemeToggle }) {
 
   const cfg = useMemo(() => getConfig(), [])
   const brandName = cfg?.hero?.brandName || 'AIfman'
+
+  // Admin 按钮只在特定条件下显示：URL 带 ?edit=true 或 localStorage 有 admin 标记
+  const [showAdmin, setShowAdmin] = useState(false)
+  useEffect(() => {
+    const params = new URLSearchParams(location.search)
+    if (params.get('edit') === 'true') {
+      localStorage.setItem('aifman_admin', '1')
+      setShowAdmin(true)
+    } else if (localStorage.getItem('aifman_admin') === '1') {
+      setShowAdmin(true)
+    }
+  }, [location.search])
 
   // Unified navigation — single narrative line
   const links = [
@@ -124,14 +136,16 @@ export default function Nav({ theme, onThemeToggle }) {
           >
             {isDark ? <Sun size={14} /> : <Moon size={14} />}
           </button>
-          <button
-            onClick={() => navigate('/admin')}
-            className="p-2 rounded-lg border transition-all"
-            style={{ borderColor: borderColor, color: mutedColor }}
-            title="后台管理"
-          >
-            <Settings size={14} />
-          </button>
+          {showAdmin && (
+            <button
+              onClick={() => navigate('/admin')}
+              className="p-2 rounded-lg border transition-all"
+              style={{ borderColor: borderColor, color: mutedColor }}
+              title="后台管理"
+            >
+              <Settings size={14} />
+            </button>
+          )}
 
           {/* Mobile hamburger */}
           <button

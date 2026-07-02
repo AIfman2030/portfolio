@@ -101,19 +101,24 @@ export default function Lab({ theme }) {
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                 {comingSoon.map((w) => (
                   <div key={w.id}
-                    className="rounded-2xl p-6 text-center transition-all"
+                    className="rounded-2xl p-6 text-center"
                     style={{
                       background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
                       border: `1px dashed ${border}`,
                       opacity: 0.7,
+                      cursor: 'default',
                     }}>
                     <div className="text-3xl mb-3">{w.icon}</div>
                     <h3 className="font-serif text-sm font-bold mb-1" style={{ color: text }}>
                       {w.name}
                     </h3>
-                    <p className="text-xs leading-relaxed" style={{ color: muted }}>
+                    <p className="text-xs leading-relaxed mb-3" style={{ color: muted }}>
                       {w.desc}
                     </p>
+                    <span className="inline-block px-2 py-0.5 rounded-full text-xs font-medium"
+                      style={{ background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)', color: muted }}>
+                      敬请期待
+                    </span>
                   </div>
                 ))}
               </div>

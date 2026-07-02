@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { 
   Save, RotateCcw, Download, Upload, Eye, EyeOff, 
   Plus, Trash2, GripVertical, ChevronDown, ChevronRight,
-  User, BookOpen, Activity, Briefcase, Share2, Settings, Palette, FileText, LayoutDashboard
+  User, BookOpen, Activity, Briefcase, Share2, Settings, Palette, FileText, LayoutDashboard, FlaskConical
 } from 'lucide-react'
 import { getConfig, saveConfig, resetConfig, exportConfig, importConfig } from '../config/siteConfig'
 import ImageUploader, { AvatarUploader } from '../components/ImageUploader'
@@ -22,6 +22,7 @@ const MODULE_ICONS = {
   manifesto: FileText,
   dashboard: LayoutDashboard,
   whitepaper: FileText,
+  lab: FlaskConical,
 }
 
 // 模块标题映射
@@ -36,6 +37,7 @@ const MODULE_TITLES = {
   manifesto: 'Manifesto 宣言',
   dashboard: 'Dashboard 大盘',
   whitepaper: '白皮书',
+  lab: 'Lab 产品管理',
 }
 
 export default function Admin({ theme }) {
@@ -1889,6 +1891,207 @@ export default function Admin({ theme }) {
                   style={{ borderColor: border, background: cardBg, color: text }}
                 />
               </FormGroup>
+            </ModuleSection>
+          )}
+
+          {activeModule === 'lab' && (
+            <ModuleSection title="Lab 产品管理" description="管理 Featured 产品和 Coming Soon 列表">
+              <FormGroup label="启用模块">
+                <Toggle
+                  checked={config.lab?.enabled !== false}
+                  onChange={() => updateField('lab', 'enabled', !config.lab?.enabled)}
+                />
+              </FormGroup>
+
+              <FormGroup label="页面标题">
+                <input
+                  type="text"
+                  value={config.lab?.title || ''}
+                  onChange={(e) => updateField('lab', 'title', e.target.value)}
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+
+              <FormGroup label="页面副标题">
+                <input
+                  type="text"
+                  value={config.lab?.subtitle || ''}
+                  onChange={(e) => updateField('lab', 'subtitle', e.target.value)}
+                  className="w-full px-4 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: border, background: cardBg, color: text }}
+                />
+              </FormGroup>
+
+              {/* Featured 产品管理 */}
+              <div className="mt-6 p-4 rounded-lg" style={{ background: isDark ? '#0D1117' : '#F8F7F4' }}>
+                <div className="flex items-center justify-between mb-4">
+                  <h4 className="text-sm font-medium" style={{ color: text }}>Featured 产品 ({(config.lab?.featured || []).length})</h4>
+                  <button
+                    onClick={() => {
+                      const newItems = [...(config.lab?.featured || [])]
+                      newItems.push({
+                        id: Date.now(),
+                        name: '新产品',
+                        desc: '产品描述',
+                        icon: '📦',
+                        color: '#2D6A4F',
+                        url: '',
+                        external: true,
+                        enabled: true,
+                        features: [],
+                        images: [],
+                      })
+                      updateField('lab', 'featured', newItems)
+                    }}
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm border transition-all"
+                    style={{ borderColor: border, color: muted }}
+                  >
+                    <Plus size={14} /> 添加产品
+                  </button>
+                </div>
+
+                {(config.lab?.featured || []).map((item, index) => (
+                  <div key={item.id} className="p-4 rounded-lg mb-4" style={{ background: cardBg, border: `1px solid ${border}` }}>
+                    <div className="flex items-center gap-2 mb-4">
+                      <GripVertical size={16} style={{ color: muted }} />
+                      <span className="text-sm font-medium flex-1" style={{ color: text }}>产品 {index + 1}</span>
+                      <button
+                        onClick={() => {
+                          const newItems = [...(config.lab?.featured || [])]
+                          newItems[index].enabled = !newItems[index].enabled
+                          updateField('lab', 'featured', newItems)
+                        }}
+                        className="p-1.5 rounded"
+                        style={{ color: item.enabled !== false ? accent : muted }}
+                      >
+                        {item.enabled !== false ? <Eye size={16} /> : <EyeOff size={16} />}
+                      </button>
+                      <button
+                        onClick={() => {
+                          const newItems = (config.lab?.featured || []).filter((_, i) => i !== index)
+                          updateField('lab', 'featured', newItems)
+                        }}
+                        className="p-1.5 rounded hover:bg-red-500/10"
+                        style={{ color: '#EF4444' }}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <FormGroup label="产品名称">
+                        <input type="text" value={item.name}
+                          onChange={(e) => { const ni = [...(config.lab?.featured || [])]; ni[index].name = e.target.value; updateField('lab', 'featured', ni) }}
+                          className="w-full px-3 py-2 rounded border text-sm" style={{ borderColor: border, background: cardBg, color: text }} />
+                      </FormGroup>
+                      <FormGroup label="图标 (emoji)">
+                        <input type="text" value={item.icon}
+                          onChange={(e) => { const ni = [...(config.lab?.featured || [])]; ni[index].icon = e.target.value; updateField('lab', 'featured', ni) }}
+                          className="w-full px-3 py-2 rounded border text-sm" style={{ borderColor: border, background: cardBg, color: text }} />
+                      </FormGroup>
+                    </div>
+
+                    <FormGroup label="描述">
+                      <textarea type="text" value={item.desc} rows={2}
+                        onChange={(e) => { const ni = [...(config.lab?.featured || [])]; ni[index].desc = e.target.value; updateField('lab', 'featured', ni) }}
+                        className="w-full px-3 py-2 rounded border text-sm" style={{ borderColor: border, background: cardBg, color: text }} />
+                    </FormGroup>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <FormGroup label="链接 URL">
+                        <input type="text" value={item.url}
+                          onChange={(e) => { const ni = [...(config.lab?.featured || [])]; ni[index].url = e.target.value; updateField('lab', 'featured', ni) }}
+                          className="w-full px-3 py-2 rounded border text-sm" style={{ borderColor: border, background: cardBg, color: text }} />
+                      </FormGroup>
+                      <FormGroup label="主题色">
+                        <div className="flex items-center gap-2">
+                          <input type="color" value={item.color || '#2D6A4F'}
+                            onChange={(e) => { const ni = [...(config.lab?.featured || [])]; ni[index].color = e.target.value; updateField('lab', 'featured', ni) }}
+                            className="w-10 h-10 rounded cursor-pointer border-0" />
+                          <input type="text" value={item.color || '#2D6A4F'}
+                            onChange={(e) => { const ni = [...(config.lab?.featured || [])]; ni[index].color = e.target.value; updateField('lab', 'featured', ni) }}
+                            className="flex-1 px-3 py-2 rounded border text-sm font-mono" style={{ borderColor: border, background: cardBg, color: text }} />
+                        </div>
+                      </FormGroup>
+                    </div>
+
+                    <FormGroup label="特性标签 (逗号分隔)">
+                      <input type="text" value={(item.features || []).join(', ')}
+                        onChange={(e) => { const ni = [...(config.lab?.featured || [])]; ni[index].features = e.target.value.split(',').map(s => s.trim()).filter(Boolean); updateField('lab', 'featured', ni) }}
+                        placeholder="React, Vite, AI"
+                        className="w-full px-3 py-2 rounded border text-sm" style={{ borderColor: border, background: cardBg, color: text }} />
+                    </FormGroup>
+
+                    <FormGroup label="外部链接">
+                        <Toggle checked={item.external !== false} onChange={() => { const ni = [...(config.lab?.featured || [])]; ni[index].external = !ni[index].external; updateField('lab', 'featured', ni) }} />
+                      </FormGroup>
+                  </div>
+                ))}
+              </div>
+
+              {/* Coming Soon 产品管理 */}
+              <div className="mt-6 p-4 rounded-lg" style={{ background: isDark ? '#0D1117' : '#F8F7F4' }}>
+                <div className="flex items-center justify-between mb-4">
+                  <h4 className="text-sm font-medium" style={{ color: text }}>Coming Soon ({(config.lab?.comingSoon || []).length})</h4>
+                  <button
+                    onClick={() => {
+                      const newItems = [...(config.lab?.comingSoon || [])]
+                      newItems.push({ id: Date.now(), name: '新产品', desc: '产品描述', icon: '📦', color: '#2D6A4F' })
+                      updateField('lab', 'comingSoon', newItems)
+                    }}
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm border transition-all"
+                    style={{ borderColor: border, color: muted }}
+                  >
+                    <Plus size={14} /> 添加
+                  </button>
+                </div>
+
+                {(config.lab?.comingSoon || []).map((item, index) => (
+                  <div key={item.id} className="p-3 rounded-lg mb-3" style={{ background: cardBg, border: `1px solid ${border}` }}>
+                    <div className="flex items-center gap-2 mb-3">
+                      <span className="text-sm font-medium flex-1" style={{ color: text }}>{item.name}</span>
+                      <button
+                        onClick={() => {
+                          const newItems = (config.lab?.comingSoon || []).filter((_, i) => i !== index)
+                          updateField('lab', 'comingSoon', newItems)
+                        }}
+                        className="p-1.5 rounded hover:bg-red-500/10"
+                        style={{ color: '#EF4444' }}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <FormGroup label="名称">
+                        <input type="text" value={item.name}
+                          onChange={(e) => { const ni = [...(config.lab?.comingSoon || [])]; ni[index].name = e.target.value; updateField('lab', 'comingSoon', ni) }}
+                          className="w-full px-3 py-2 rounded border text-sm" style={{ borderColor: border, background: cardBg, color: text }} />
+                      </FormGroup>
+                      <FormGroup label="图标 (emoji)">
+                        <input type="text" value={item.icon}
+                          onChange={(e) => { const ni = [...(config.lab?.comingSoon || [])]; ni[index].icon = e.target.value; updateField('lab', 'comingSoon', ni) }}
+                          className="w-full px-3 py-2 rounded border text-sm" style={{ borderColor: border, background: cardBg, color: text }} />
+                      </FormGroup>
+                      <FormGroup label="主题色">
+                        <div className="flex items-center gap-2">
+                          <input type="color" value={item.color || '#2D6A4F'}
+                            onChange={(e) => { const ni = [...(config.lab?.comingSoon || [])]; ni[index].color = e.target.value; updateField('lab', 'comingSoon', ni) }}
+                            className="w-10 h-10 rounded cursor-pointer border-0" />
+                          <input type="text" value={item.color || '#2D6A4F'}
+                          onChange={(e) => { const ni = [...(config.lab?.comingSoon || [])]; ni[index].color = e.target.value; updateField('lab', 'comingSoon', ni) }}
+                          className="flex-1 px-3 py-2 rounded border text-sm font-mono" style={{ borderColor: border, background: cardBg, color: text }} />
+                        </div>
+                      </FormGroup>
+                    </div>
+                    <FormGroup label="描述">
+                      <textarea value={item.desc} rows={2}
+                        onChange={(e) => { const ni = [...(config.lab?.comingSoon || [])]; ni[index].desc = e.target.value; updateField('lab', 'comingSoon', ni) }}
+                        className="w-full px-3 py-2 rounded border text-sm" style={{ borderColor: border, background: cardBg, color: text }} />
+                    </FormGroup>
+                  </div>
+                ))}
+              </div>
             </ModuleSection>
           )}
 
