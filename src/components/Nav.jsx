@@ -59,6 +59,7 @@ export default function Nav({ theme, onThemeToggle }) {
     { to: '/',           label: 'Home' },
     { to: '/manifesto',  label: 'Manifesto' },
     { to: '/os',         label: 'OS' },
+    { to: '/plan',        label: '001 Plan' },
     { to: '/lab',        label: 'Lab' },
     { to: '/journal',    label: 'Journal' },
     { to: '/about',      label: 'About' },

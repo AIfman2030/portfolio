@@ -225,7 +225,8 @@ const DEFAULT_CONFIG = {
 
 // ==================== 配置管理工具 ====================
 
-const CONFIG_KEY = 'portfolio_config_v7' // v7: add Lab admin module + hide admin button
+// v8: add 001 Plan route + brand v2
+const CONFIG_KEY = 'portfolio_config_v8' // v7: add Lab admin module + hide admin button
 
 export function getConfig() {
   if (typeof window === 'undefined') return DEFAULT_CONFIG

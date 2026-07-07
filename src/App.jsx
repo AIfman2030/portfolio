@@ -12,6 +12,7 @@ import About from './pages/About'
 import Admin from './pages/Admin'
 import WorkDetail from './pages/WorkDetail'
 import NotFound from './pages/NotFound'
+import Plan001 from './pages/Plan001'
 
 export default function App() {
   const [theme, setTheme] = useState('light')
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="/" element={<Home theme={theme} />} />
           <Route path="/manifesto" element={<Manifesto theme={theme} />} />
           <Route path="/os" element={<OS theme={theme} />} />
+          <Route path="/plan" element={<Plan001 theme={theme} />} />
           <Route path="/lab" element={<Lab theme={theme} />} />
           <Route path="/journal" element={<Journal theme={theme} />} />
           <Route path="/about" element={<About theme={theme} />} />
