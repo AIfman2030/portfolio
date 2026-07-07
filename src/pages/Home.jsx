@@ -28,11 +28,8 @@ export default function Home({ theme }) {
         重新设计 AI 时代的人生
       </h1>
 
-      <p className="text-base md:text-lg mb-2 max-w-xl leading-relaxed" style={{ color: muted }}>
+      <p className="text-base md:text-lg mb-12 max-w-xl leading-relaxed" style={{ color: muted }}>
         AI 本该让人更自由。但大多数人只是换了一种方式忙碌。
-      </p>
-      <p className="text-sm md:text-base mb-12 max-w-xl leading-relaxed" style={{ color: muted }}>
-        问题不在 AI。问题在于：我们还在用工业时代的思维方式，去使用信息时代的工具。
       </p>
 
       <div className="flex flex-wrap justify-center gap-3 mb-16">
