@@ -1,6 +1,57 @@
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowDown, BookOpen, Brain, Beaker, Compass, Users, Sparkles } from 'lucide-react'
 import { getConfig } from '../config/siteConfig'
+
+// 打字机效果组件
+function TypewriterTitle({ isDark }) {
+  const fullText = '重新设计 AI 时代的人生'
+  const highlightChars = '重新设计' // 这四个字用强调色
+  const [displayed, setDisplayed] = useState('')
+  const [done, setDone] = useState(false)
+
+  useEffect(() => {
+    let i = 0
+    const timer = setInterval(() => {
+      if (i < fullText.length) {
+        setDisplayed(fullText.slice(0, i + 1))
+        i++
+      } else {
+        clearInterval(timer)
+        setDone(true)
+      }
+    }, 120)
+    return () => clearInterval(timer)
+  }, [])
+
+  const accentColor = '#D4A574' // 暖砂金，和网站深墨蓝/绿色系协调
+
+  return (
+    <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold max-w-3xl leading-tight mb-6"
+      style={{ color: isDark ? '#E6EDF3' : '#1C1C1E', minHeight: '1.2em' }}>
+      {displayed.split('').map((ch, idx) => {
+        const isHighlight = idx < highlightChars.length
+        return (
+          <span key={idx} style={isHighlight ? { color: accentColor } : undefined}>
+            {ch}
+          </span>
+        )
+      })}
+      {!done && (
+        <span style={{
+          display: 'inline-block',
+          width: '3px',
+          height: '0.8em',
+          background: isDark ? '#E6EDF3' : '#1C1C1E',
+          marginLeft: '4px',
+          animation: 'blink 0.8s step-end infinite',
+          verticalAlign: 'baseline',
+        }} />
+      )}
+      <style>{`@keyframes blink { 50% { opacity: 0; } }`}</style>
+    </h1>
+  )
+}
 
 export default function Home({ theme }) {
   const isDark = theme === 'dark'
@@ -23,10 +74,7 @@ export default function Home({ theme }) {
         className="w-20 h-20 md:w-28 md:h-28 rounded-full mx-auto mb-8 object-cover"
         style={{ border: `2px solid ${border}` }} />
 
-      <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold max-w-3xl leading-tight mb-6"
-        style={{ color: text }}>
-        重新设计 AI 时代的人生
-      </h1>
+      <TypewriterTitle isDark={isDark} />
 
       <p className="text-base md:text-lg mb-12 max-w-xl leading-relaxed" style={{ color: muted }}>
         AI 本该让人更自由。但大多数人只是换了一种方式忙碌。
