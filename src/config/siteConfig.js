@@ -15,6 +15,7 @@ const DEFAULT_CONFIG = {
     btnPrimary: '阅读白皮书',
     btnSecondary: '探索 AIfman OS',
     btnTertiary: '进入 Lab',
+    avatar: '/avatar.jpg',
   },
 
   // ===== 社交媒体配置 =====
