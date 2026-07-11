@@ -70,7 +70,7 @@ export default function Home({ theme }) {
   const whySection = (
     <section className="relative flex flex-col items-center justify-center text-center px-4 sm:px-6"
       style={{ minHeight: '92svh', paddingTop: '4rem' }}>
-      <img src="/aifman-logo.jpg" alt="AIfman"
+      <img src="/avatar.jpg" alt="AIfman"
         className="w-20 h-20 md:w-28 md:h-28 rounded-full mx-auto mb-8 object-cover"
         style={{ border: `2px solid ${border}` }} />
 

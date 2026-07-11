@@ -20,7 +20,7 @@ export default function Landing({ theme }) {
       <div className="w-full max-w-2xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
           <img 
-            src="/aifman-logo.jpg" 
+            src="/avatar.jpg" 
             alt="AIfman Logo" 
             className="w-24 h-24 md:w-32 md:h-32 rounded-full mx-auto mb-5 object-cover"
             style={{ border: `2px solid ${border}` }}

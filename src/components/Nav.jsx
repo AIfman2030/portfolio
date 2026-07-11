@@ -83,7 +83,7 @@ export default function Nav({ theme, onThemeToggle }) {
           style={{ color: textColor }}
           onClick={() => setMenuOpen(false)}
         >
-          <img src="/aifman-logo.jpg" alt="AIfman" className="w-8 h-8 rounded-full object-cover" />
+          <img src="/avatar.jpg" alt="AIfman" className="w-8 h-8 rounded-full object-cover" />
           {brandName}
         </Link>
 

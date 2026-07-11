@@ -66,7 +66,7 @@ export default function About({ theme }) {
       <section className="py-12 md:py-16 px-4 sm:px-6">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center gap-4 mb-8">
-            <img src="/aifman-logo.jpg" alt="AIfman"
+            <img src="/avatar.jpg" alt="AIfman"
               className="w-16 h-16 rounded-full object-cover"
               style={{ border: `2px solid ${border}` }} />
             <div>
